@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ScART dev - Project database</title>
+    <style>
+        body { font-family: ui-rounded, 'Segoe UI', Roboto, sans-serif; background: #FDF5E6; color: #5D4037; margin: 0; padding: 24px; }
+        h1 { color: #E67E22; margin: 0 0 4px 0; }
+        .sub { margin: 0 0 16px 0; font-size: 0.9rem; }
+        .bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px; }
+        input, select, button { font: inherit; padding: 6px 10px; border-radius: 10px; border: 2px solid #FFD97D; background: white; color: inherit; }
+        button { cursor: pointer; font-weight: 700; }
+        .count { font-size: 0.9rem; }
+        table { border-collapse: collapse; width: 100%; background: white; border-radius: 14px; overflow: hidden; font-size: 0.85rem; }
+        th, td { padding: 7px 9px; text-align: left; vertical-align: top; border-bottom: 1px solid #f1e6d3; }
+        th { background: #5D4037; color: white; position: sticky; top: 0; cursor: pointer; white-space: nowrap; }
+        tr:hover td { background: #fff8e8; }
+        td.num, th.num { text-align: right; }
+        a { color: #E67E22; font-weight: 700; }
+        .blocked { color: #b5542a; }
+        .pill { display: inline-block; background: #FFD97D; border-radius: 8px; padding: 1px 6px; margin: 1px 2px 1px 0; white-space: nowrap; }
+        .note { font-size: 0.8rem; margin-top: 12px; }
+    </style>
+</head>
+<body>
+    <h1>ScART project database (dev)</h1>
+    <p class="sub">Every project the app can suggest. The data lives in <code>projects.js</code>; edit it there.</p>
+
+    <div class="bar">
+        <input id="q" type="search" placeholder="Search name, material, tool…" size="30">
+        <select id="age"><option value="">All ages</option><option>3-5</option><option>6-8</option><option>9+</option></select>
+        <select id="diff"><option value="">All difficulties</option><option value="1">● simple</option><option value="2">●● medium</option><option value="3">●●● complex</option></select>
+        <button id="csv">Download CSV</button>
+        <span class="count" id="count"></span>
+    </div>
+
+    <table>
+        <thead><tr>
+            <th class="num" data-k="id">#</th><th data-k="name">Project</th><th data-k="ages">Ages</th><th data-k="materials">Packaging</th>
+            <th data-k="tools">Tools</th><th class="num" data-k="difficulty">Difficulty</th><th data-k="extra">Other things needed</th><th data-k="url">Instructions</th>
+        </tr></thead>
+        <tbody id="rows"></tbody>
+    </table>
+    <p class="note">Links marked <span class="blocked">(check)</span> refused an automated check on 2026-12-05; they usually open fine in a browser.
+        Ages, tools and packaging come from each page's title and summary: check the instructions before relying on the details.</p>
+
+    <script src="projects.js"></script>
+    <script>
+        // English names for the app's internal IDs
+        const EN = {
+            "Colla": "Glue", "Forbici": "Scissors", "Scotch": "Tape", "Pennarelli": "Markers", "Filo": "String", "Pinzatrice": "Stapler",
+            "Tempere": "Paint", "Martello e chiodo": "Hammer & nail (adult)",
+            "Cartone del latte": "Milk carton", "Cartone del succo": "Juice carton", "Scatola dei cereali": "Cereal box", "Scatola della pasta": "Pasta box",
+            "Confezione uova": "Egg carton", "Anima rotolo carta": "Cardboard roll tube", "Tubo patatine": "Crisps tube", "Scatola di cartone": "Cardboard box",
+            "Bottiglia acqua/bibita": "Water/soft drink bottle", "Bottiglia latte (rigida)": "Milk bottle (rigid)", "Vasetto yogurt": "Yogurt pot",
+            "Tappi di bottiglia": "Bottle caps", "Barattolo conserve (latta)": "Food tin (can)", "Lattina bibita": "Drink can",
+            "Barattolo marmellata": "Jam jar", "Rete arance/patate": "Orange/potato net", "Sacchetto pane": "Bread bag", "Vaschetta alluminio": "Aluminium tray"
+        };
+        const en = id => EN[id] || id;
+        const domain = u => new URL(u).hostname.replace(/^www\./, '');
+        let sortKey = 'id', sortDir = 1;
+
+        function filtered() {
+            const q = document.getElementById('q').value.trim().toLowerCase();
+            const age = document.getElementById('age').value, diff = document.getElementById('diff').value;
+            return databaseProgetti.filter(p =>
+                (!age || p.ages.includes(age)) && (!diff || String(p.difficulty) === diff) &&
+                (!q || [p.name, p.extra, domain(p.url), ...p.materials.map(en), ...p.tools.map(en)].join(' ').toLowerCase().includes(q))
+            ).sort((a, b) => {
+                const va = Array.isArray(a[sortKey]) ? a[sortKey].map(en).join() : a[sortKey];
+                const vb = Array.isArray(b[sortKey]) ? b[sortKey].map(en).join() : b[sortKey];
+                return (va > vb ? 1 : va < vb ? -1 : 0) * sortDir;
+            });
+        }
+
+        function render() {
+            const list = filtered(), body = document.getElementById('rows');
+            body.innerHTML = '';
+            list.forEach(p => {
+                const tr = document.createElement('tr');
+                const cell = (html, cls) => { const td = document.createElement('td'); if (cls) td.className = cls; td.innerHTML = html; tr.appendChild(td); };
+                const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+                const pills = arr => arr.map(x => `<span class="pill">${esc(en(x))}</span>`).join('');
+                cell(String(parseInt(p.id.slice(1), 10)), 'num');
+                cell(`<strong>${esc(p.name)}</strong>`);
+                cell(pills(p.ages));
+                cell(pills(p.materials));
+                cell(pills(p.tools));
+                cell('●'.repeat(p.difficulty), 'num');
+                cell(esc(p.extra));
+                cell(`<a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(domain(p.url))}</a>${p.linkCheck === 'blocked' ? ' <span class="blocked">(check)</span>' : ''}`);
+                body.appendChild(tr);
+            });
+            document.getElementById('count').textContent = `${list.length} of ${databaseProgetti.length} projects`;
+        }
+
+        function downloadCsv() {
+            const q = v => '"' + String(v).replace(/"/g, '""') + '"';
+            const head = ['id', 'name', 'ages', 'packaging', 'tools', 'difficulty', 'other_things_needed', 'url', 'link_check'];
+            const lines = [head.join(',')].concat(filtered().map(p => [p.id, p.name, p.ages.join('; '), p.materials.map(en).join('; '),
+                p.tools.map(en).join('; '), p.difficulty, p.extra, p.url, p.linkCheck].map(q).join(',')));
+            const blob = new Blob(['﻿' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
+            const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'scart-projects.csv'; a.click();
+            URL.revokeObjectURL(a.href);
+        }
+
+        document.querySelectorAll('th').forEach(th => th.onclick = () => {
+            const k = th.dataset.k; sortDir = (sortKey === k) ? -sortDir : 1; sortKey = k; render();
+        });
+        ['q', 'age', 'diff'].forEach(id => document.getElementById(id).addEventListener('input', render));
+        document.getElementById('csv').onclick = downloadCsv;
+        render();
+    </script>
+</body>
+</html>
