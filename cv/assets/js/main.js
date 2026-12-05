@@ -122,6 +122,7 @@ function showModal(event, modalId, imgSrc) {
 }
 
 
+var modal = null; // last opened modal (used by window.onclick below)
 function openModal(modalID) {
 	modal = document.getElementById(modalID)
 	modal.style.display = "flex";
@@ -154,6 +155,7 @@ window.onclick = function(event) {
 
 // select the share-popup element
 const sharePopup = document.getElementById('share-popup');
+if (sharePopup) {
 
 // select the close button
 const closeBtn = sharePopup.querySelector('.close-btn');
@@ -194,4 +196,4 @@ sharePopup.addEventListener('click', () => {
   // set the isClosed variable to true
   isClosed = true;
 });
-
+} // end if (sharePopup)

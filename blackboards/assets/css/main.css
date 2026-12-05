@@ -4719,3 +4719,85 @@ input, select, textarea {
 	
 	
 
+
+/* ===== Additions: language switch, intro, steps ===== */
+
+	/* Language switch (nav bar on desktop, menu panel on mobile) */
+	.lang-switch {
+		display: flex;
+		align-items: center;
+		gap: 0.25rem;
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		font-family: "Source Sans Pro", Helvetica, sans-serif;
+		font-weight: 900;
+		letter-spacing: 0.075em;
+	}
+
+		.lang-switch li {
+			padding: 0;
+		}
+
+		.lang-switch a {
+			display: block;
+			font-size: 0.75rem;
+			line-height: 1.9rem;
+			padding: 0 0.55rem;
+			border: 0 !important;
+			border-radius: 4px;
+			opacity: 0.65;
+		}
+
+		.lang-switch a:hover {
+			opacity: 1;
+		}
+
+		.lang-switch a.current {
+			opacity: 1;
+			background: rgba(255, 255, 255, 0.2);
+		}
+
+	#navPanel .lang-switch {
+		margin-top: 2rem;
+	}
+
+		#navPanel .lang-switch a {
+			color: #212931;
+		}
+
+		#navPanel .lang-switch a.current {
+			background: rgba(0, 0, 0, 0.08);
+		}
+
+	/* Intro */
+	#intro .intro-tagline {
+		color: rgb(178, 182, 191);
+		font-size: 1.3rem;
+		font-style: italic;
+		margin-bottom: 0.75rem;
+	}
+
+	#intro .intro-price {
+		color: rgb(203, 205, 209);
+		font-size: 1.5rem;
+		font-style: italic;
+		font-weight: 700;
+		margin-bottom: 2rem;
+	}
+
+	/* Process steps */
+	ol.steps {
+		max-width: 38rem;
+		margin: 0 auto 2.5rem auto;
+		text-align: left;
+	}
+
+		ol.steps li {
+			margin-bottom: 1rem;
+		}
+
+	.cta-line {
+		text-align: center;
+		margin: 1rem 0 1rem 0;
+	}

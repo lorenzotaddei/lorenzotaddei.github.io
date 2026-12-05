@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ScART - Creative Recycling</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="apple-touch-icon" href="icon.png">
+    <script src="https://unpkg.com/html5-qrcode"></script>
+</head>
+<body>
+
+    <!-- Text in elements with data-i18n / data-i18n-html is filled from the translations in script.js (default: English) -->
+    <main id="app">
+        <section id="about" class="page active">
+            <!-- Language switch: only on the home page -->
+            <div class="lang-switch">
+                <button class="lang-btn" data-lang="en" onclick="impostaLingua('en')">EN</button>
+                <button class="lang-btn" data-lang="it" onclick="impostaLingua('it')">IT</button>
+                <button class="lang-btn" data-lang="fr" onclick="impostaLingua('fr')">FR</button>
+            </div>
+
+            <div class="content-card">
+                <h1 data-i18n="appTitle">ScART for play</h1>
+                <div class="text-block">
+                    <h2 data-i18n="aboutHeading">WHAT IT IS</h2>
+                    <p data-i18n="aboutText">This app helps parents and children turn everyday food packaging into simple games and creative activities. No screens, no shopping: just what you already have at home.</p>
+                </div>
+                <div class="text-block">
+                    <h2 data-i18n="howHeading">HOW IT WORKS</h2>
+                    <ol>
+                        <li data-i18n-html="step1"><strong>Scan</strong> a package (or add it manually)</li>
+                        <li data-i18n-html="step2"><strong>Choose</strong> a creation suited to the age of whoever is going to play</li>
+                        <li data-i18n-html="step3"><strong>Follow</strong> the step-by-step instructions and <strong>build your game</strong></li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <section id="scan" class="page">
+            <button class="view-list-btn" onclick="apriModaleLista()"><span data-i18n="selectedProducts">🛒 Selected products</span> (<span id="count-prodotti">0</span>)</button>
+
+            <div class="content-card">
+                <div class="camera-container">
+                    <div id="reader"></div>
+                    <div class="scan-overlay"></div>
+                </div>
+
+                <div class="button-row">
+                    <button class="action-btn half" id="scan-btn" onclick="iniziaScansione()" data-i18n="startScanner">START SCANNER</button>
+                    <button class="action-btn secondary half" onclick="apriModaleManuale()" data-i18n="manualAdd">ADD MANUALLY</button>
+                </div>
+
+                <button id="btn-ready-scan-page" class="action-btn ready-main" style="display:none; margin-top: 15px;" onclick="apriSetupCostruzione()" data-i18n="ready">✨ I'M READY TO BUILD!</button>
+
+                <div id="scan-result" class="result-badge" style="display:none;">
+                    <div id="result-text"></div>
+                    <div class="action-choices" id="action-choices" style="display:none;">
+                        <button class="choice-btn add" onclick="confermaAggiunta()" data-i18n="add">ADD</button>
+                        <button class="choice-btn cancel" onclick="annullaScansione()" data-i18n="dontAdd">DON'T ADD</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="modal-lista" class="modal">
+                <div class="modal-content">
+                    <span class="close-modal" onclick="chiudiModaleLista()">&times;</span>
+                    <h2 data-i18n="yourList">YOUR LIST</h2>
+                    <ul id="lista-prodotti-ul"></ul>
+                    <p id="empty-msg" data-i18n="emptyList">You haven't added any products yet.</p>
+                </div>
+            </div>
+
+            <div id="modal-manuale" class="modal">
+                <div class="modal-content">
+                    <span class="close-modal" onclick="chiudiModaleManuale()">&times;</span>
+                    <h2 data-i18n="productDb">PRODUCT DATABASE</h2>
+                    <p style="font-size: 0.8rem; margin-bottom: 15px;" data-i18n="selectProduct">Select a product to add it:</p>
+                    <ul id="database-manuale-ul"></ul>
+                </div>
+            </div>
+
+            <div id="modal-setup" class="modal">
+                <div class="modal-content">
+                    <span class="close-modal" onclick="chiudiModale('modal-setup')">&times;</span>
+                    <h2 data-i18n="almostReady">ALMOST READY!</h2>
+                    <div class="setup-section">
+                        <p><strong data-i18n="childAge">How old is the child?</strong></p>
+                        <select id="eta-bambino" class="styled-select">
+                            <option value="3-5" data-i18n="age35">3-5 years</option>
+                            <option value="6-8" data-i18n="age68">6-8 years</option>
+                            <option value="9+" data-i18n="age9">9+ years</option>
+                        </select>
+                    </div>
+                    <div class="setup-section">
+                        <p><strong data-i18n="atHome">What do you have at home?</strong></p>
+                        <!-- values stay in Italian: they are internal IDs, the label text is translated -->
+                        <div class="checklist" id="checklist-setup">
+                            <label><input type="checkbox" value="Colla"> <span data-i18n="tool_Colla">Glue</span></label>
+                            <label><input type="checkbox" value="Forbici"> <span data-i18n="tool_Forbici">Scissors</span></label>
+                            <label><input type="checkbox" value="Scotch"> <span data-i18n="tool_Scotch">Tape</span></label>
+                            <label><input type="checkbox" value="Pennarelli"> <span data-i18n="tool_Pennarelli">Markers</span></label>
+                            <label><input type="checkbox" value="Filo"> <span data-i18n="tool_Filo">String</span></label>
+                            <label><input type="checkbox" value="Pinzatrice"> <span data-i18n="tool_Pinzatrice">Stapler</span></label>
+                        </div>
+                    </div>
+                    <button class="action-btn" onclick="mostraProgettiSuggeriti()" data-i18n="seeProjects">SEE AVAILABLE PROJECTS</button>
+                </div>
+            </div>
+
+            <div id="modal-progetti" class="modal">
+                <div class="modal-content">
+                    <span class="close-modal" onclick="chiudiModale('modal-progetti')">&times;</span>
+                    <h2 data-i18n="whatBuild">WHAT SHALL WE BUILD?</h2>
+                    <div class="project-options">
+                        <button class="project-card" onclick="selezionaProgetto('Casetta per gli uccelli')" data-i18n="btn_casetta">🏠 Birdhouse</button>
+                        <button class="project-card" onclick="selezionaProgetto('Porta-matite')" data-i18n="btn_portamatite">✏️ Pencil holder</button>
+                        <button class="project-card" onclick="selezionaProgetto('Super Razzo Space')" data-i18n="btn_razzo">🚀 Super Rocket</button>
+                        <button class="project-card" onclick="selezionaProgetto('Set Batteria Riciclata')" data-i18n="btn_batteria">🥁 Recycled Drum Set</button>
+                        <button class="project-card" onclick="selezionaProgetto('Maschera da Eroe')" data-i18n="btn_maschera">🎭 Hero Mask</button>
+                        <button class="project-card" onclick="selezionaProgetto('Scudo del Cavaliere')" data-i18n="btn_scudo">🛡️ Knight's Shield</button>
+                        <button class="project-card" onclick="selezionaProgetto('Salvadaio Elefante')" data-i18n="btn_salvadanaio">🐘 Piggy Bank</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="creazioni" class="page">
+            <div class="content-card">
+                <h1 data-i18n="creationsTitle">Creations</h1>
+
+                <div class="accordion-item open">
+                    <h2 class="accordion-header" onclick="toggleAccordion(this)">
+                        <span data-i18n="myCreations">MY CREATIONS</span> <span>▼</span>
+                    </h2>
+                    <div class="accordion-content">
+                        <ul class="creation-list" id="main-creation-list"></ul>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <h2 class="accordion-header" onclick="toggleAccordion(this)">
+                        <span data-i18n="othersCreations">OTHER PEOPLE'S CREATIONS</span> <span>▼</span>
+                    </h2>
+                    <div class="accordion-content">
+                        <ul class="simple-list">
+                            <li onclick="apriInfoAltri('others1')" data-i18n="others1">New creations this month</li>
+                            <li onclick="apriInfoAltri('others2')" data-i18n="others2">My favourite creations</li>
+                            <li onclick="apriInfoAltri('others3')" data-i18n="others3">Search all creations</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div id="modal-dettaglio" class="modal">
+                <div class="modal-content">
+                    <span class="close-modal" onclick="chiudiModale('modal-dettaglio')">&times;</span>
+                    <h2 id="det-titolo" data-i18n="detailTitle">Project details</h2>
+                    <p><small id="det-data"></small></p>
+                    <hr>
+                    <div class="setup-section">
+                        <p><strong data-i18n="usedMaterials">Recycled materials used:</strong></p>
+                        <p id="det-prodotti" style="color:var(--primary); font-weight:bold;"></p>
+                    </div>
+                    <div class="setup-section">
+                        <p><strong data-i18n="editAge">Change age:</strong></p>
+                        <select id="det-eta" class="styled-select">
+                            <option value="3-5" data-i18n="age35">3-5 years</option>
+                            <option value="6-8" data-i18n="age68">6-8 years</option>
+                            <option value="9+" data-i18n="age9">9+ years</option>
+                        </select>
+                    </div>
+                    <div class="setup-section">
+                        <p><strong data-i18n="extraTools">Extra tools available:</strong></p>
+                        <div class="checklist" id="det-utensili"></div>
+                    </div>
+                    <button class="action-btn" onclick="salvaModificheDettaglio()" data-i18n="saveChanges">SAVE CHANGES</button>
+                </div>
+            </div>
+
+            <div id="modal-altri" class="modal">
+                <div class="modal-content">
+                    <span class="close-modal" onclick="chiudiModale('modal-altri')">&times;</span>
+                    <h2 id="altri-titolo" data-i18n="othersPlaceholder">Title</h2>
+                    <p style="margin-top:20px; text-align:center;" data-i18n="nothingYet">Nothing here yet.</p>
+                    <button class="action-btn" style="margin-top:20px;" onclick="chiudiModale('modal-altri')">OK</button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <nav class="bottom-nav">
+        <button class="nav-item active" data-target="about"><span class="icon">ℹ️</span><span class="label" data-i18n="navAbout">About</span></button>
+        <button class="nav-item" data-target="scan"><span class="icon">📷</span><span class="label" data-i18n="navScan">Scan</span></button>
+        <button class="nav-item" data-target="creazioni"><span class="icon">🎨</span><span class="label" data-i18n="navCreations">Creations</span></button>
+    </nav>
+
+    <script src="script.js"></script>
+</body>
+</html>

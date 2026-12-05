@@ -345,12 +345,12 @@ ol { padding-left: 20px; }
     transition: background 0.3s;
 }
 
-.accordion-header span {
+.accordion-header span:last-child {
     font-size: 0.7rem;
     transition: transform 0.3s;
 }
 
-.accordion-item.open .accordion-header span {
+.accordion-item.open .accordion-header span:last-child {
     transform: rotate(180deg);
 }
 
@@ -536,7 +536,7 @@ hr {
     display: block !important;
 }
 
-.accordion-item.open .accordion-header span {
+.accordion-item.open .accordion-header span:last-child {
     transform: rotate(180deg);
 }
 
@@ -563,4 +563,29 @@ hr {
 
 .accordion-item.open .accordion-content {
     display: block !important;
+}
+/* === SELETTORE LINGUA (solo pagina About) === */
+.lang-switch {
+    display: flex;
+    justify-content: flex-end;
+    gap: 6px;
+    margin-bottom: 12px;
+}
+
+.lang-btn {
+    border: 2px solid var(--accent);
+    background: var(--card-bg);
+    color: var(--text-dark);
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 0.8rem;
+    padding: 5px 12px;
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+.lang-btn.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: white;
 }

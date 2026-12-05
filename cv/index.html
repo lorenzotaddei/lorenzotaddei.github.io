@@ -56,64 +56,55 @@
 							<li><strong>Econometrica, Italy (1 yr)</strong> <br> General Analytics - Reports for publications, market data analysis.</li>
 							</ul> 
 							<p style= "margin-top: 2em"> <strong style="font-size: 1.2em;">Education</strong></p>
-							<ul style="margin-top: -1em; margin-bottom: 3.5em">
+							<ul style="margin-top: -1em; margin-bottom: 1em">
 							<li><strong>IFTS Junior Expert for Sustainable and Circular Economy</strong> – Bologna  (2026, ongoing)</li>
 							<li><strong>Tilburg University</strong> – MSc Marketing Analytics (2021–2023)</li>
 							<li><strong>University of Bologna</strong> – BSc Statistics (2015–2019)</li>
-							</ul> 
-							</div>
-							</details>
-
-					</section>
-
-
-
-				<!-- Sustainability -->
-					<section id="one" style="margin-bottom:-1em;">
-							<p style="margin-top:-1em; font-size: 1.2em; margin-left: 2em;margin-bottom: 1em;">
-								Some of my work, more in detail
-							</p>
-						
-
-
-					<!-- Personal project   -->
-						<details>
-							<summary class="summary-h2"> 
-								Scart for Play (Waste Repurposing project)						
-							</summary>
-
-							<div style="margin-left: em;">
-							<p >
-								<strong style="font-size: 1.2em;">scART for Play</strong><br>
-								Founder  (Jan 2026 – present) </p>
-
-								<p style="margin-top: -1em;"> project exploring how food packaging waste can become a resource for creative play activities for children.
-							</p>
-
-							<ul class="actions" style="margin-top: -0.5em;">
-								<li><a href="./personal-project/index.html" class="button" style="font-size: 1.2em;">View full project</a></li>
 							</ul>
-
-							</details>
-
-
-
-						<!-- Project showcase -->
-						 <details>
-							<summary class="summary-h2"> 
-									Analytical projects
-							</summary>
-						</header><br>
-
-						<div class="row">
-							<!-- MODAL BOX -->
-							<article class="col-6 col-12-xsmall work-item">
-								<div id ='hoverimage'>
-								<img src="images/section2/airbnb2.jpg" alt="" class="modalThumbnail" id="main-image3" onclick="openModal('modal3')"/>
-								<h3>Airbnb ideal accommodation price estimation</h3> 
-								<p>(RStudio, Shiny App)</p>
-								<!-- Modal -->
-								<div id="modal3" class="modal">
+							<p style="margin-bottom: 3.5em; font-size: 0.9em;"><em>During my studies, before AI assistants existed, I built several analytics projects from scratch: <a href="#" onclick="openModal('modal1'); return false;">customer lifetime value prediction in mobile gaming</a>, <a href="#" onclick="openModal('modal2'); return false;">web scraping of e-book listings</a>, an <a href="#" onclick="openModal('modal3'); return false;">Airbnb price-estimation web app</a>, a <a href="#" onclick="openModal('modal4'); return false;">correspondence analysis of chess games</a> and a <a href="#" onclick="openModal('modal8'); return false;">stock-market study of a failed acquisition</a>.</em></p>
+							<!-- University project details: hidden pop-ups, opened from the links above -->
+							<div class="university-projects">
+<div id="modal1" class="modal">
+									<div class="modal-content"><br>
+										<h1> MSc Thesis<span class="close" onclick="closeAllModal()">&times;</span></h1>
+										<h2>Latent attrition models in mobile gaming. The role of RFM values and playing behaviours covariates in Customer Lifetime Value Predictions</h2>
+										<p>This study, in collaboration with an international gaming company, explores new methodologies to predict customer future spending on mobile games. The game observed is a mobile freemium game, for privacy reasons neither the name of the game nor the data employed are not published. The predictor utilized in the study is the Pareto NBD, a latent attrition model, which estimates simultaneously two different processes of customers:<br><br>
+										-	Attrition (responsible for churn)<br>-	Transactional (models the number of purchases)<br><br>
+										The Standard version of the Pareto NBD employs only the RFM values for the whole customer base. These values are Recency (when the last purchase took place), Frequency (how many purchases the customer has done in the observed period), and Monetary (average amount of past transactions) values. The model performs a holdout split, and only employs the RFM values only in the Calibration period, and computes future spending predictions in the validation period. The image below summarizes this process.<br><br>
+										</p>
+										<img src="images/project1/holdoutsplit4.jpg" alt="" class="centerimg"/>
+										<p>The analysis takes into consideration a cohort of customers that made their first purchase on a certain week of the year, and their transactions are observed for the whole following year. The calibration period consists of the first four months of the year and the remaining ones correspond to the validation period. As the figure shows the predicted spendings in the holdout (or validation period) are then compared with the actual data, available in the dataset. This allows to asses the accuracy of the model and eventually claim whether including the covariates improve the predictions. <br><br>
+										<h2>Pareto NBD standard </h2>
+										<figure class="txtover1"><img src="images/project1/attrition3.jpg" alt="" />The results of the Pareto NBD standard show an how much purchases and churn are frequent in the onìbserved population. The dropout rate =0.076 , tells us that the average lifertime of a customer is 13.5 days, and that after 15 days from the beginning of the observation period we are left with 50% of the origilal customers.</figure>
+										<figure class="txtover2">The purchase rate =0.089 , is the average probabiliy that an active customer (still alive according to the attrition process) makes a purchase in a day. Both rates are quite low, illustrating how the mobile freemium industry is characterized by very high abandon rate and non- frequent puchases. <img src="images/project1/transactional3.jpg" alt="" /></figure><br>
+										The predictions of the model can employed in diffrent ways. In the study it is observed how accurate predictions are at the aggregate and the individual level. The observed dataset consist of 581 customers and the MAE (mean absolute error) of the Pareto NBD is =4.27, while the total residuals is =0.52. This highlight the good in-saple fit of the model and that it can successfully be employed to evaluate the profitability of a certain customer base as the image below shows.<br><br>
+										<figure class="centerimg"><img src="images/project1/paretonbdstd3.png" alt="" /></figure> <br>
+										<figure class="txtover2"><img src="images/project1/paretonbdstd4.png" alt="" />A good predictive power is also observed in individual level  spending predictions. This application is especially important when performing tageted marketing campaigns, where only the most profitable customers want to be reached. The plot below compare the predicted number of purchases in the holdout period given the number of transactions done in the calibration period.</figure> <br>
+										Finally, the model is employed for a classification task, to detect top spending customers. Here, the obseved units are divided in non top-spending and top-spending. The results yielded by the model depend on the % of costumers that wants to be reached, the best results are observed when we try to identify the top 5% of spending clients. The hit rate (or precision) is =0.56. This means that the model can spot 56% of these most valuable clients.<br> <br>
+										In terms of out-of-sample performance, the computed Pareto NBD Standard yield surprising results. The MAE is even lower when predictions are made on an external sample.<br> <br>
+										<h2>Pareto NBD with covariates </h2>
+										The improvement of the model when accounting for the covariates are not significant. This negative results is very likely observed because an important assumption of the covariates is not respected in thos case stusy. The assumption is that the covariates remain constant between the calibration and validation period. Since the control variables that are considered include playing behaviors, such as time spent on the game or number of session during a week, these are very likely to change across the observed period.<br><br>
+										<figure class="txtover2"><img src="images/project1/paretonbdcov1.png" alt="" />As the plaot shows when including the covariates in the model the performance of the model worsen. The predicted number of purchases is overestimated, and the MAE is higher then the one of the Pareto NBD Standard.
+										</p>
+									</div>
+								</div>
+<div id="modal2" class="modal">
+									<div class="modal-content"><br>
+										<h2>Inspecting the e-books market via web scraping on Bol.com<span class="close" onclick="closeAllModal()">&times;</span></h2>
+										<p>The e-book market has significantly grown in recent years, with more and more readers opting for digital versions of their favorite books. The advantages of e-books include their accessibility, portability, and low costs. From the authors’ point of view, e-books provide opportunities to reach a wider audience and create generate higher profits due to the lack of printing costs. Given the potential of the e-book market, it is essential to stay up-to-date on market trends and customer preferences.<br><br>
+										The goal of this project is to provide authors and publishers with up-to-date information regarding e-books. More specifically, I built a web scraper that gathers important information on all e-books for kids available on the website Bol.com. The goal of this project was to extract data such as price, topics, number of pages, languages, and other relevant details, which could then be used by writers to create e-books in the ideal format.<br><br>
+										To accomplish this, I used a web scraping tool to navigate the website and extract the desired information from the e-book listings of Bol.com. The screenshot below shows the information available on the main navigation page of kids’ e-books. Various insights can already be extracted from this page such as: <br><br>
+										<figure class="txtover4"><img src="images/project2/bol.com1.jpg" alt="" />- Price <br>- reviews<br>- Language<br>- Number of pages<br>- Other available formats of the book (and respective price)</figure><br>
+										<figure class="txtover2">However, other relevant information had to be extracted from the specific e-book page. This information are shown in the 2nd screenshot (taken from the book page):<br>- Categories<br>- Reading capabilities (devices)<br>- Recommended age of kids<br><img src="images/project2/bol.com3.jpg" alt="" /></figure> <br>
+										 To obtain the required data the scraper carried out the following tasks: <br>
+										 <p>
+										 - Navigate through all the pages of the category (500 pages)<br>- Collect the links (seed) of all the e-books in each page<br> - Navigate in every link of the seed and extract all the information of interest<br><br>
+										 The information gathered from this project was used by a writer to create an e-book with illustrations for kids, aligned with market trends and customer preferences. The collected dataset may also help to identify areas of opportunity for creating e-books that filled gaps in the market. <br><br>
+										 The following repository contains the source files used for extracting the data and the final dataset generated: <a href="https://github.com/lorenzotaddei/web_scaper">Web scraping from Bol.com</a><br><br><br>
+										</p>
+									</div>
+								</div>
+<div id="modal3" class="modal">
 									<div class="modal-content"><br>
 										<h1>Airbnb perfect accommodation price estimation<span class="close" onclick="closeAllModal()">&times;</span></h1>
 										<p>
@@ -140,77 +131,7 @@
 										</p>
 									</div>
 								</div>
-								</div>
-							</article>
-							<!-- END MODAL BOX -->
-							<!-- MODAL BOX -->
-							<article class="col-6 col-12-xsmall work-item">
-								<div id ='hoverimage'>
-								<img src="images/section2/clv1.jpg" alt="" class="modalThumbnail" id="main-image3" onclick="openModal('modal1')"/>
-								<span class="text" alt="" class="modalThumbnail" onclick="openModal('modal1')">Click for more </span>
-								<h3>Customer Lifetime Value in mobile gaming</h3>
-								<p>(SQL, RStudio)</p>
-								<!-- Modal -->
-								<div id="modal1" class="modal">
-									<div class="modal-content"><br>
-										<h1> MSc Thesis<span class="close" onclick="closeAllModal()">&times;</span></h1>
-										<h2>Latent attrition models in mobile gaming. The role of RFM values and playing behaviours covariates in Customer Lifetime Value Predictions</h2>
-										<p>This study, in collaboration with an international gaming company, explores new methodologies to predict customer future spending on mobile games. The game observed is a mobile freemium game, for privacy reasons neither the name of the game nor the data employed are not published. The predictor utilized in the study is the Pareto NBD, a latent attrition model, which estimates simultaneously two different processes of customers:<br><br>
-										-	Attrition (responsible for churn)<br>-	Transactional (models the number of purchases)<br><br>
-										The Standard version of the Pareto NBD employs only the RFM values for the whole customer base. These values are Recency (when the last purchase took place), Frequency (how many purchases the customer has done in the observed period), and Monetary (average amount of past transactions) values. The model performs a holdout split, and only employs the RFM values only in the Calibration period, and computes future spending predictions in the validation period. The image below summarizes this process.<br><br>
-										</p>
-										<img src="images/project1/holdoutsplit4.jpg" alt="" class="centerimg"/>
-										<p>The analysis takes into consideration a cohort of customers that made their first purchase on a certain week of the year, and their transactions are observed for the whole following year. The calibration period consists of the first four months of the year and the remaining ones correspond to the validation period. As the figure shows the predicted spendings in the holdout (or validation period) are then compared with the actual data, available in the dataset. This allows to asses the accuracy of the model and eventually claim whether including the covariates improve the predictions. <br><br>
-										<h2>Pareto NBD standard </h2>
-										<figure class="txtover1"><img src="images/project1/attrition3.jpg" alt="" />The results of the Pareto NBD standard show an how much purchases and churn are frequent in the onìbserved population. The dropout rate =0.076 , tells us that the average lifertime of a customer is 13.5 days, and that after 15 days from the beginning of the observation period we are left with 50% of the origilal customers.</figure>
-										<figure class="txtover2">The purchase rate =0.089 , is the average probabiliy that an active customer (still alive according to the attrition process) makes a purchase in a day. Both rates are quite low, illustrating how the mobile freemium industry is characterized by very high abandon rate and non- frequent puchases. <img src="images/project1/transactional3.jpg" alt="" /></figure><br>
-										The predictions of the model can employed in diffrent ways. In the study it is observed how accurate predictions are at the aggregate and the individual level. The observed dataset consist of 581 customers and the MAE (mean absolute error) of the Pareto NBD is =4.27, while the total residuals is =0.52. This highlight the good in-saple fit of the model and that it can successfully be employed to evaluate the profitability of a certain customer base as the image below shows.<br><br>
-										<figure class="centerimg"><img src="images/project1/paretonbdstd3.png" alt="" /></figure> <br>
-										<figure class="txtover2"><img src="images/project1/paretonbdstd4.png" alt="" />A good predictive power is also observed in individual level  spending predictions. This application is especially important when performing tageted marketing campaigns, where only the most profitable customers want to be reached. The plot below compare the predicted number of purchases in the holdout period given the number of transactions done in the calibration period.</figure> <br>
-										Finally, the model is employed for a classification task, to detect top spending customers. Here, the obseved units are divided in non top-spending and top-spending. The results yielded by the model depend on the % of costumers that wants to be reached, the best results are observed when we try to identify the top 5% of spending clients. The hit rate (or precision) is =0.56. This means that the model can spot 56% of these most valuable clients.<br> <br>
-										In terms of out-of-sample performance, the computed Pareto NBD Standard yield surprising results. The MAE is even lower when predictions are made on an external sample.<br> <br>
-										<h2>Pareto NBD with covariates </h2>
-										The improvement of the model when accounting for the covariates are not significant. This negative results is very likely observed because an important assumption of the covariates is not respected in thos case stusy. The assumption is that the covariates remain constant between the calibration and validation period. Since the control variables that are considered include playing behaviors, such as time spent on the game or number of session during a week, these are very likely to change across the observed period.<br><br>
-										<figure class="txtover2"><img src="images/project1/paretonbdcov1.png" alt="" />As the plaot shows when including the covariates in the model the performance of the model worsen. The predicted number of purchases is overestimated, and the MAE is higher then the one of the Pareto NBD Standard.
-										</p>
-									</div>
-								</div>
-								</div>
-							</article>
-							<!-- END MODAL BOX -->
-							<!-- MODAL BOX -->
-							<article class="col-6 col-12-xsmall work-item">
-								<div id ='hoverimage'>
-								<img src="images/section2/webscraping1.jpg" alt="" class="modalThumbnail" id="main-image3" onclick="openModal('modal2')"/>
-								<h3>Web scraping e-books from Bol.com</h3>
-								<p>(Python: Selenium, Pandas)</p>
-								<!-- Modal -->
-								<div id="modal2" class="modal">
-									<div class="modal-content"><br>
-										<h2>Inspecting the e-books market via web scraping on Bol.com<span class="close" onclick="closeAllModal()">&times;</span></h2>
-										<p>The e-book market has significantly grown in recent years, with more and more readers opting for digital versions of their favorite books. The advantages of e-books include their accessibility, portability, and low costs. From the authors’ point of view, e-books provide opportunities to reach a wider audience and create generate higher profits due to the lack of printing costs. Given the potential of the e-book market, it is essential to stay up-to-date on market trends and customer preferences.<br><br>
-										The goal of this project is to provide authors and publishers with up-to-date information regarding e-books. More specifically, I built a web scraper that gathers important information on all e-books for kids available on the website Bol.com. The goal of this project was to extract data such as price, topics, number of pages, languages, and other relevant details, which could then be used by writers to create e-books in the ideal format.<br><br>
-										To accomplish this, I used a web scraping tool to navigate the website and extract the desired information from the e-book listings of Bol.com. The screenshot below shows the information available on the main navigation page of kids’ e-books. Various insights can already be extracted from this page such as: <br><br>
-										<figure class="txtover4"><img src="images/project2/bol.com1.jpg" alt="" />- Price <br>- reviews<br>- Language<br>- Number of pages<br>- Other available formats of the book (and respective price)</figure><br>
-										<figure class="txtover2">However, other relevant information had to be extracted from the specific e-book page. This information are shown in the 2nd screenshot (taken from the book page):<br>- Categories<br>- Reading capabilities (devices)<br>- Recommended age of kids<br><img src="images/project2/bol.com3.jpg" alt="" /></figure> <br>
-										 To obtain the required data the scraper carried out the following tasks: <br>
-										 <p>
-										 - Navigate through all the pages of the category (500 pages)<br>- Collect the links (seed) of all the e-books in each page<br> - Navigate in every link of the seed and extract all the information of interest<br><br>
-										 The information gathered from this project was used by a writer to create an e-book with illustrations for kids, aligned with market trends and customer preferences. The collected dataset may also help to identify areas of opportunity for creating e-books that filled gaps in the market. <br><br>
-										 The following repository contains the source files used for extracting the data and the final dataset generated: <a href="https://github.com/lorenzotaddei/web_scaper">Web scraping from Bol.com</a><br><br><br>
-										</p>
-									</div>
-								</div>
-								</div>
-							</article>
-							<!-- END MODAL BOX -->							<!-- MODAL BOX -->
-							<article class="col-6 col-12-xsmall work-item">
-								<div id ='hoverimage'>
-								<img src="images/section2/MCA.jpg" alt="" class="modalThumbnail" id="main-image3" onclick="openModal('modal4')"/>
-								<h3>Multiple Correspondence Analysis on chess games</h3>
-								<p>(Excel, RStudio)</p>
-								<!-- Modal -->
-								<div id="modal4" class="modal">
+<div id="modal4" class="modal">
 									<div class="modal-content"><br>
 										<h1>BSc Thesis<span class="close" onclick="closeAllModal()">&times;</span></h1>
 										<h2>Multiple Correspondence Analysis on chess games</h2>
@@ -222,6 +143,108 @@ Overall, this thesis makes a significant contribution to the field of chess rese
 										</p>
 									</div>
 								</div>
+<div id="modal8" class="modal">
+									<div class="modal-content"><br>
+										<h1>Case study <span class="close" onclick="closeAllModal()">&times;</span></h1>
+										<h2>A Comprehensive Study of the Effects of a Failed Acquisition: The Kraft Heinz and Unilever Case. </h2>
+										<p>The focus of the project is to analyze the effect of a failed acquisition in the stock market. In 2017, Kraft Heinz attempted to acquire Unilever, but after rumors of the takeover, Unilever rejected the offer. In this study, the historical stock prices of both companies were observed from 2016 until after the rejection of the offer to estimate the economic consequences of the event.<br> <br>
+										<p>To estimate the entity of the event, the study started from Yahoo finance data to extract all the necessary information regarding the two companies around the event date. The analysis was performed using SPSS software to gain insights into the stock returns generated by the event. The results of the study showed that the event had a more positive impact on Unilever's abnormal stock returns (discrepancy between observed returns and the expected rate), which was supported by investors in their decision to reject the offer from Kraft Heinz. The chart below show the returns of stock before and after the event for both companie. <a href="files/stock descriptive.xlsx">This folder</a> contains further insight to better picture the situation of the two companies before and after the event. </p><br>
+										<img id src="images/project6/stock chart.png" alt="" /><br>
+										<p>In addition, the use of Google Trends data provided a comprehensive view of the event and its impact on the public's interest. This information complemented the stock market analysis, providing a more complete understanding of the consequences of the failed acquisition.</p><br>
+										<figure class="txtover5"><img src="images/project6/unilever1.jpg" alt="" /><img src="images/project6/Kraft.jpg" alt="" /></figure><br>
+										<p>In conclusion, the study provides valuable insights into the impact of a failed acquisition on stock returns. The results were statistically relevant and innovative, as not much research has been done on this topic in the past. The study highlights the importance of considering the consequences of such events and the impact they have on the stock market, as well as the public's interest and perception of the companies involved.</p> <br>
+									</div>
+								</div>
+							</div>
+							</div>
+							</details>
+
+					</section>
+
+
+
+				<!-- Sustainability -->
+					<section id="one" style="margin-bottom:-1em;">
+							<p style="margin-top:-1em; font-size: 1.2em; margin-left: 2em;margin-bottom: 1em;">
+								What I'm building now
+							</p>
+						
+
+
+					<!-- Personal project   -->
+						<details>
+							<summary class="summary-h2"> 
+								scART: turning packaging waste into play
+							</summary>
+
+							<div style="margin-left: em;">
+							<p >
+								<strong style="font-size: 1.2em;">scART for Play</strong><br>
+								Founder  (Jan 2026 – present) </p>
+
+								<p style="margin-top: -1em;"> project exploring how food packaging waste can become a resource for creative play activities for children.
+							</p>
+
+							<ul class="actions" style="margin-top: -0.5em;">
+								<li><a href="../scart/" onclick="if(location.protocol==='file:'){location.href=this.href+'index.html';return false}" class="button" style="font-size: 1.2em;">View full project</a></li>
+							</ul>
+
+							</details>
+
+
+
+						<!-- Analytical projects + "Important note": hidden from the page (not deleted).
+						     Content inside <template> is not displayed. Remove the template tags to show it again. -->
+						<template id="archived-analytical-projects">
+						<!-- Project showcase -->
+						 <details>
+							<summary class="summary-h2"> 
+									Analytical projects
+							</summary>
+						</header><br>
+
+						<div class="row">
+							<!-- MODAL BOX -->
+							<article class="col-6 col-12-xsmall work-item">
+								<div id ='hoverimage'>
+								<img src="images/section2/airbnb2.jpg" alt="" class="modalThumbnail" id="main-image3" onclick="openModal('modal3')"/>
+								<h3>Airbnb ideal accommodation price estimation</h3> 
+								<p>(RStudio, Shiny App)</p>
+								<!-- Modal -->
+								
+								</div>
+							</article>
+							<!-- END MODAL BOX -->
+							<!-- MODAL BOX -->
+							<article class="col-6 col-12-xsmall work-item">
+								<div id ='hoverimage'>
+								<img src="images/section2/clv1.jpg" alt="" class="modalThumbnail" id="main-image3" onclick="openModal('modal1')"/>
+								<span class="text" alt="" class="modalThumbnail" onclick="openModal('modal1')">Click for more </span>
+								<h3>Customer Lifetime Value in mobile gaming</h3>
+								<p>(SQL, RStudio)</p>
+								<!-- Modal -->
+								
+								</div>
+							</article>
+							<!-- END MODAL BOX -->
+							<!-- MODAL BOX -->
+							<article class="col-6 col-12-xsmall work-item">
+								<div id ='hoverimage'>
+								<img src="images/section2/webscraping1.jpg" alt="" class="modalThumbnail" id="main-image3" onclick="openModal('modal2')"/>
+								<h3>Web scraping e-books from Bol.com</h3>
+								<p>(Python: Selenium, Pandas)</p>
+								<!-- Modal -->
+								
+								</div>
+							</article>
+							<!-- END MODAL BOX -->							<!-- MODAL BOX -->
+							<article class="col-6 col-12-xsmall work-item">
+								<div id ='hoverimage'>
+								<img src="images/section2/MCA.jpg" alt="" class="modalThumbnail" id="main-image3" onclick="openModal('modal4')"/>
+								<h3>Multiple Correspondence Analysis on chess games</h3>
+								<p>(Excel, RStudio)</p>
+								<!-- Modal -->
+								
 								</div>
 							</article>
 							<!-- END MODAL BOX -->
@@ -258,18 +281,7 @@ Overall, this thesis makes a significant contribution to the field of chess rese
 								<h3>The Impact of a Failed Acquisition: study case of Kraft Heinz and Unilever</h3>
 								<p>(Excel, SPSS)</p>
 							<!-- Modal -->
-								<div id="modal8" class="modal">
-									<div class="modal-content"><br>
-										<h1>Case study <span class="close" onclick="closeAllModal()">&times;</span></h1>
-										<h2>A Comprehensive Study of the Effects of a Failed Acquisition: The Kraft Heinz and Unilever Case. </h2>
-										<p>The focus of the project is to analyze the effect of a failed acquisition in the stock market. In 2017, Kraft Heinz attempted to acquire Unilever, but after rumors of the takeover, Unilever rejected the offer. In this study, the historical stock prices of both companies were observed from 2016 until after the rejection of the offer to estimate the economic consequences of the event.<br> <br>
-										<p>To estimate the entity of the event, the study started from Yahoo finance data to extract all the necessary information regarding the two companies around the event date. The analysis was performed using SPSS software to gain insights into the stock returns generated by the event. The results of the study showed that the event had a more positive impact on Unilever's abnormal stock returns (discrepancy between observed returns and the expected rate), which was supported by investors in their decision to reject the offer from Kraft Heinz. The chart below show the returns of stock before and after the event for both companie. <a href="files/stock descriptive.xlsx">This folder</a> contains further insight to better picture the situation of the two companies before and after the event. </p><br>
-										<img id src="images/project6/stock chart.png" alt="" /><br>
-										<p>In addition, the use of Google Trends data provided a comprehensive view of the event and its impact on the public's interest. This information complemented the stock market analysis, providing a more complete understanding of the consequences of the failed acquisition.</p><br>
-										<figure class="txtover5"><img src="images/project6/unilever1.jpg" alt="" /><img src="images/project6/Kraft.jpg" alt="" /></figure><br>
-										<p>In conclusion, the study provides valuable insights into the impact of a failed acquisition on stock returns. The results were statistically relevant and innovative, as not much research has been done on this topic in the past. The study highlights the importance of considering the consequences of such events and the impact they have on the stock market, as well as the public's interest and perception of the companies involved.</p> <br>
-									</div>
-								</div>
+								
 								</div>
 							</article>
 							<!-- END MODAL BOX -->
@@ -301,6 +313,7 @@ Overall, this thesis makes a significant contribution to the field of chess rese
 						The projects displayed here represent a selection of my work and are intended to highlight some of my skills and areas of expertise. I can provide further details upon request. <br><br>
 						Please note that work carried out within companies is not shown for confidentiality reasons. <br>
 						</p>
+						</template>
 
 
 					</section>
@@ -317,6 +330,301 @@ Overall, this thesis makes a significant contribution to the field of chess rese
 
 
 					
+
+				<!-- My interests -->
+					<section id="interests" style="margin-bottom:-1em;">
+						<p style="margin-top:-1em; font-size: 1.2em; margin-left: 2em;margin-bottom: 1em;">
+							My interests
+						</p>
+
+					<!-- Woodworking (projects taken from portfolio/index.html, "Woodworking Projects portfolio") -->
+						<details>
+							<summary class="summary-h2">
+								Woodworking
+							</summary>
+
+							<p><strong>Click on the projects for more details</strong>: process, materials and tools.</p>
+
+							<p style="margin-top: 1.5em;"><strong style="font-size: 1.2em;">Furniture</strong></p>
+		<div class="row project-grid">
+			
+			<!-- Comò con cassetti -->
+			<article class="col-4 col-6-small col-12-xsmall">
+				<button class="project-button" onclick="openModal('modal-como')">
+					<img src="../portfolio/images/wood/como/cover.JPEG" alt="" class="project-icon" />
+					<span class="project-name">Hinged Door Cabinet</span>
+				</button>
+				<div id="modal-como" class="modal">
+					<div class="modal-content"> <br>
+						<h1>Hinged Door Cabinet <span class="close" onclick="closeAllModal()">&times;</span></h1>
+
+						<p><strong>About the project:</strong> 1m x 0.65m x 0.4m, with hinged doors and no visible screws in the main structure. <br>
+						The design is created from scratch. Every joint is fixed with dowels — there are no visible screws anywhere on the piece except at the legs and door hinges. Still to be varnished.</p>
+
+						<p><strong>Materials:</strong> Fir wood</p>
+						<p><strong>Tools used:</strong> jig, table saw, drill, level, hand plane (to keep the joints flat).</p>
+
+						<h2 style="font-size: 1.1em; margin-top: 1em;">Process</h2>
+
+						<div class="process-step">
+							<img src="../portfolio/images/wood/como/1.JPEG" alt="" class="process-img" />
+							<p class="process-text"><strong>1. Cutting the pieces —</strong> given how complex the structure is, most pieces had to be cut to the millimeter.</p>
+						</div>
+
+						<div class="process-step">
+							<img src="../portfolio/images/wood/como/2.JPEG" alt="" class="process-img" />
+							<p class="process-text"><strong>2. Assembling the frame —</strong> pieces joined together, drawers not yet in. No screws in the structure, every joint is fixed with dowels, with the dowel holes drilled using a jig.</p>
+						</div>
+
+						<div class="process-step">
+							<img src="../portfolio/images/wood/como/3.JPEG" alt="" class="process-img" />
+							<p class="process-text"><strong>3. Fitting the doors —</strong> doors mounted onto the frame with hinges. The only screws on the whole piece are at the legs and door hinges.</p>
+						</div>
+
+						<p class="final-result-label">Current state</p>
+						<p style="text-align: center; font-size: 0.9em; margin-top: -0.5em;">Structure complete, still to be varnished.
+						<img src="../portfolio/images/wood/como/cover.JPEG" alt="" class="final-photo" /> </p>
+
+						<br><h3>Click on the X to close <span class="close" onclick="closeAllModal()">&times;</span></h1> <br><br>
+					</div>
+				</div>
+			</article>
+
+			<!-- Cassettiera comodino -->
+			<article class="col-4 col-6-small col-12-xsmall">
+				<button class="project-button" onclick="openModal('modal-comodino')">
+					<img src="../portfolio/images/wood/comodino/cover.JPEG" alt="" class="project-icon" />
+					<span class="project-name">Nightstand Drawer Unit</span>
+				</button>
+				<div id="modal-comodino" class="modal">
+					<div class="modal-content"> <br>
+						<h1>Nightstand Drawer Unit <span class="close" onclick="closeAllModal()">&times;</span></h1>
+
+						<p><strong>Materials:</strong> fir, beech runners for the drawers [a harder, smoother wood than the frame — swap this if it's not what you used], brass handles, glue, nails.</p>
+						<p><strong>Tools used:</strong> band saw, router with a 45° edge bit, glue, nails.</p>
+
+						<h2 style="font-size: 1.1em; margin-top: 1em;">Process</h2>
+
+						<div class="process-step">
+							<img src="../portfolio/images/wood/comodino/1.JPEG" alt="" class="process-img" />
+							<p class="process-text"><strong>1. The frame —</strong> the main structure, glued together in fir.</p>
+						</div>
+
+						<div class="process-step">
+							<img src="../portfolio/images/wood/comodino/2.JPEG" alt="" class="process-img" />
+							<p class="process-text"><strong>2. The drawers —</strong> three drawers that slide independently. Inside, I fitted beech runners — a harder wood that lets them slide more smoothly than fir alone would.</p>
+						</div>
+
+						<div class="process-step">
+							<img src="../portfolio/images/wood/comodino/3.JPEG" alt="" class="process-img" />
+							<p class="process-text"><strong>3. Edging the drawer fronts —</strong> the front edges of the drawers were cut at 45° with a router.</p>
+						</div>
+
+						<div class="process-step">
+							<img src="../portfolio/images/wood/comodino/4.JPEG" alt="" class="process-img" />
+							<p class="process-text"><strong>4. Top and bottom —</strong> fitted with the same 45° edge detail as the drawer fronts.</p>
+						</div>
+
+						<div class="process-step">
+							<img src="../portfolio/images/wood/comodino/5.JPEG" alt="" class="process-img" />
+							<p class="process-text"><strong>5. Finishing touches —</strong> an open drawer seen from above, with the brass handles added.</p>
+						</div>
+
+						<p class="final-result-label">Final Result</p>
+						<img src="../portfolio/images/wood/comodino/cover.JPEG" alt="" class="final-photo" />
+
+						<br><h3>Click on the X to close <span class="close" onclick="closeAllModal()">&times;</span></h1> <br><br>
+					</div>
+				</div>
+			</article>
+
+			<!-- Tavolo dalla sezione di tronco  as long as not finished to be left commented out 
+			<article class="col-4 col-6-small col-12-xsmall">
+				<button class="project-button" onclick="openModal('modal-tavolo')">
+					<img src="../portfolio/images/wood/1.2.JPEG" alt="" class="project-icon" />
+					<span class="project-name">Live-Edge Trunk Table</span>
+				</button>
+				<div id="modal-tavolo" class="modal">
+					<div class="modal-content"> <br>
+						<h1>Live-Edge Trunk Table <span class="close" onclick="closeAllModal()">&times;</span></h1>
+						<img style="max-height: 100%; max-width: 100%; object-fit: contain; display: block; margin: auto;" src="../portfolio/images/woodworking/tavolo/1.JPEG" alt="" /><br>
+						<p><strong>Materials:</strong> a single tree trunk section.</p>
+						<p><strong>Tools used:</strong> [fill in]</p>
+						<p><strong>Process:</strong> [fill in — note: this piece is being refinished, add photos once complete]</p>
+						<h1>Click on the X to close <span class="close" onclick="closeAllModal()">&times;</span></h1> <br><br>
+					</div>
+				</div>
+			</article>-->
+
+		</div>
+
+							<p style="margin-top: 1.5em;"><strong style="font-size: 1.2em;">Other Projects</strong></p>
+		<div class="row project-grid">
+
+			<!-- Parete da arrampicata -->
+			<article class="col-4 col-6-small col-12-xsmall">
+				<button class="project-button" onclick="openModal('modal-arrampicata')">
+					<img src="../portfolio/images/wood/parete/cover.JPEG" alt="" class="project-icon" />
+					<span class="project-name">Home Climbing Wall</span>
+				</button>
+				<div id="modal-arrampicata" class="modal">
+					<div class="modal-content"> <br>
+						<h1>Home Climbing Wall <span class="close" onclick="closeAllModal()">&times;</span></h1>
+
+						
+						<p><strong>Materials:</strong> plywood panels, climbing holds, framing lumber</p>
+						<p><strong>Tools used:</strong> jigsaw, drill, screwdriver, level, tape measure.</p>
+
+						<h2 style="font-size: 1.1em; margin-top: 1em;">Process</h2>
+
+						<div class="process-step">
+							<img src="../portfolio/images/wood/parete/1.JPEG" alt="" class="process-img" />
+							<p class="process-text"><strong>1.</strong>Every piece was cut to size to make the most of a limited space. The climbing wall mounted to the wall, with a timber frame of studs and beams behind it holding it solid.</p>
+						</div>
+
+						<div class="process-step">
+							<img src="../portfolio/images/wood/parete/2.JPEG" alt="" class="process-img" />
+							<p class="process-text"><strong>2.</strong> The angled section, also with its own supporting frame behind it.</p>
+						</div>
+
+						<div class="process-step-multi">
+						<p class="process-text"><strong>3.</strong> A section where a second angled panel was added, hinged onto the main wall — 
+							a rope anchored to the wall lets the incline be adjusted. Holds can be repositioned since no threaded holes were drilled permanently.</p>
+							<br>
+						<div class="process-step-images">
+							<img src="../portfolio/images/wood/parete/3.1.JPEG" alt="" />
+							<img src="../portfolio/images/wood/parete/3.2.JPEG" alt="" />
+							<img src="../portfolio/images/wood/parete/3.3.JPEG" alt="" />
+						</div>
+						
+					</div>
+
+						<p class="final-result-label">Final Result</p>
+						<img src="../portfolio/images/wood/parete/cover.JPEG" alt="" class="final-photo" />
+
+						<br><h3>Click on the X to close <span class="close" onclick="closeAllModal()">&times;</span></h1> <br><br>
+					</div>
+				</div>
+			</article>
+
+			<!-- Scrigno apribile -->
+			<article class="col-4 col-6-small col-12-xsmall">
+				<button class="project-button" onclick="openModal('modal-scrigno')">
+					<img src="../portfolio/images/wood/scrigno/cover.JPEG" alt="" class="project-icon" />
+					<span class="project-name">Small Hinged Box</span>
+				</button>
+				<div id="modal-scrigno" class="modal">
+					<div class="modal-content"> <br>
+						<h1>Small Hinged Box <span class="close" onclick="closeAllModal()">&times;</span></h1>
+
+						<p><strong>Materials:</strong> cherry wood, wood glue, finishing oil to bring out the grain.</p>
+						<p><strong>Tools used:</strong> table saw, chisel, router with a round-over bit (used on the corners, to make them soft), clamps, glue.</p>
+						<p><strong>Process:</strong> Built entirely in cherry, with no screws — every joint is glued, using clamps to hold the pieces together while the glue set. The corners were rounded off with a router to feel soft and smooth rather than sharp. The lid opens and closes on a headless pin fitted into both sides, acting as a simple pivot hinge.</p>
+
+						<p class="final-result-label">Final Result</p>
+						<div class="finished-gallery">
+							<img src="../portfolio/images/wood/scrigno/1.JPEG" alt="" />
+							<img src="../portfolio/images/wood/scrigno/2.JPEG" alt="" />
+							<img src="../portfolio/images/wood/scrigno/3.JPEG" alt="" />
+						</div>
+						<img src="../portfolio/images/wood/scrigno/cover.JPEG" alt="" class="final-photo" />
+
+						<br> <h3>Click on the X to close <span class="close" onclick="closeAllModal()">&times;</span></h1> <br><br>
+					</div>
+				</div>
+			</article>
+
+			<!-- Cavalletto da pittura commentato perchè è un po' debole come progetto
+			<article class="col-4 col-6-small col-12-xsmall">
+				<button class="project-button" onclick="openModal('modal-cavalletto')">
+					<img src="../portfolio/images/wood/1.6.JPEG" alt="" class="project-icon" />
+					<span class="project-name">Painting Easel</span>
+				</button>
+				<div id="modal-cavalletto" class="modal">
+					<div class="modal-content"> <br>
+						<h1>Painting Easel <span class="close" onclick="closeAllModal()">&times;</span></h1>
+						<img style="max-height: 100%; max-width: 100%; object-fit: contain; display: block; margin: auto;" src="../portfolio/images/woodworking/cavalletto/1.JPEG" alt="" /><br>
+						<p><strong>Materials:</strong> [fill in]</p>
+						<p><strong>Tools used:</strong> [fill in]</p>
+						<p><strong>Process:</strong> [fill in]</p>
+						<h1>Click on the X to close <span class="close" onclick="closeAllModal()">&times;</span></h1> <br><br>
+					</div>
+				</div>
+			</article> -->
+
+			<!-- Porta ampolla -->
+			<article class="col-4 col-6-small col-12-xsmall">
+				<button class="project-button" onclick="openModal('modal-ampolla')">
+					<img src="../portfolio/images/wood/ampolla/cover.jpeg" alt="" class="project-icon" />
+					<span class="project-name">Cruet Holder</span>
+				</button>
+				<div id="modal-ampolla" class="modal">
+					<div class="modal-content"> <br>
+						<h1>Cruet Holder <span class="close" onclick="closeAllModal()">&times;</span></h1>
+
+						<p><strong>Materials:</strong> Pine wood, finishing oil/wood stain,  glue.</p>
+						<p><strong>Tools used:</strong> band saw, chisel, drill press, sandpaper.</p>
+
+						<h2 style="font-size: 1.1em; margin-top: 1em;">Process</h2>
+
+						<div class="process-step">
+							<img src="../portfolio/images/wood/ampolla/1.jpeg" alt="" class="process-img" />
+							<p class="process-text"><strong>1. Marking out —</strong> started from a rectangular wood block, with the shape marked out in pencil.</p>
+						</div>
+
+						<div class="process-step">
+							<img src="../portfolio/images/wood/ampolla/2.jpeg" alt="" class="process-img" />
+							<p class="process-text"><strong>2. Cutting the curves —</strong> cut on a band saw. Since a band saw doesn't cut tight curves cleanly freehand, I made a series of closely spaced parallel "comb" cuts, then leveled the surface down with a chisel.</p>
+						</div>
+
+						<div class="process-step">
+							<p class="process-text"><strong>3. Base and hole —</strong> the central hole for the cruet bottle was drilled out using a drill press, and the base was glued on without screws.</p>
+						</div>
+						<br>
+
+						<p class="final-result-label">Final Result</p>
+						<p style="text-align: center; font-size: 0.9em; margin-top: -0.5em; margin-bottom: -0.1em;">Sanded and finished with wood oil to bring out the grain.</p>
+						<div class="finished-gallery">
+							<img src="../portfolio/images/wood/ampolla/3.jpeg" alt="" />
+							<img src="../portfolio/images/wood/ampolla/4.jpeg" alt="" />
+							<img src="../portfolio/images/wood/ampolla/cover.jpeg" alt="" />
+						</div>
+
+						<br><h3>Click on the X to close <span class="close" onclick="closeAllModal()">&times;</span></h1> <br><br>
+					</div>
+				</div>
+			</article>
+
+		</div>
+						</details>
+
+					<!-- Lettering -->
+						<details>
+							<summary class="summary-h2">
+								Lettering
+							</summary>
+							<p>I have always been passionate about lettering. I studied Gothic scripts in depth with Hi Storia in Bologna, and I have designed chalkboard menus for restaurants. Some of them are below (scroll sideways, click to enlarge).</p>
+							<div class="lettering-strip">
+								<img src="../blackboards/images/mywork/lettering1.jpeg" alt="Chalkboard menu lettering" loading="lazy" onclick="document.getElementById('lettering-full').src=this.src; openModal('modal-lettering')" />
+								<img src="../blackboards/images/mywork/lettering2.jpeg" alt="Chalkboard menu lettering" loading="lazy" onclick="document.getElementById('lettering-full').src=this.src; openModal('modal-lettering')" />
+								<img src="../blackboards/images/mywork/lettering3.jpeg" alt="Chalkboard menu lettering" loading="lazy" onclick="document.getElementById('lettering-full').src=this.src; openModal('modal-lettering')" />
+								<img src="../blackboards/images/mywork/lettering4.jpeg" alt="Chalkboard menu lettering" loading="lazy" onclick="document.getElementById('lettering-full').src=this.src; openModal('modal-lettering')" />
+								<img src="../blackboards/images/mywork/lettering7.jpeg" alt="Chalkboard menu lettering" loading="lazy" onclick="document.getElementById('lettering-full').src=this.src; openModal('modal-lettering')" />
+								<img src="../blackboards/images/mywork/lettering8.PNG" alt="Chalkboard menu lettering" loading="lazy" onclick="document.getElementById('lettering-full').src=this.src; openModal('modal-lettering')" />
+								<img src="../blackboards/images/mywork/lettering5.jpeg" alt="Chalkboard menu lettering" loading="lazy" onclick="document.getElementById('lettering-full').src=this.src; openModal('modal-lettering')" />
+								<img src="../blackboards/images/mywork/lettering6.jpeg" alt="Chalkboard menu lettering" loading="lazy" onclick="document.getElementById('lettering-full').src=this.src; openModal('modal-lettering')" />
+								<img src="../blackboards/images/mywork/lettering9.jpeg" alt="Chalkboard menu lettering" loading="lazy" onclick="document.getElementById('lettering-full').src=this.src; openModal('modal-lettering')" />
+							</div>
+							<div id="modal-lettering" class="modal">
+								<div class="modal-content" style="align-items: center;">
+									<span class="close" onclick="closeAllModal()" style="align-self: flex-end;">&times;</span>
+									<img id="lettering-full" src="" alt="Chalkboard menu lettering" style="max-height: 80vh; max-width: 100%; object-fit: contain;" />
+								</div>
+							</div>
+						</details>
+
+					</section>
+
 						<section id="three">
 
 						<ul class="icons">
