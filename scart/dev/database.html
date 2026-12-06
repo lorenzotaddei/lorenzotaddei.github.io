@@ -38,7 +38,7 @@
     <table>
         <thead><tr>
             <th class="num" data-k="id">#</th><th data-k="name">Project</th><th data-k="ages">Ages</th><th data-k="materials">Packaging</th>
-            <th data-k="tools">Tools</th><th class="num" data-k="difficulty">Difficulty</th><th data-k="extra">Other things needed</th><th data-k="url">Instructions</th>
+            <th data-k="tools">Tools</th><th class="num" data-k="difficulty">Difficulty</th><th data-k="extra">Other things needed</th><th data-k="classified">Classified</th><th data-k="url">Instructions</th>
         </tr></thead>
         <tbody id="rows"></tbody>
     </table>
@@ -50,12 +50,14 @@
         // English names for the app's internal IDs
         const EN = {
             "Colla": "Glue", "Forbici": "Scissors", "Scotch": "Tape", "Pennarelli": "Markers", "Filo": "String", "Pinzatrice": "Stapler",
-            "Tempere": "Paint", "Martello e chiodo": "Hammer & nail (adult)",
+            "Tempere": "Paint", "Martello e chiodo": "Hammer & nail (adult)", "Elastici": "Rubber bands", "Colla a caldo": "Hot glue gun (adult)", "Taglierino": "Craft knife (adult)",
             "Cartone del latte": "Milk carton", "Cartone del succo": "Juice carton", "Scatola dei cereali": "Cereal box", "Scatola della pasta": "Pasta box",
             "Confezione uova": "Egg carton", "Anima rotolo carta": "Cardboard roll tube", "Tubo patatine": "Crisps tube", "Scatola di cartone": "Cardboard box",
             "Bottiglia acqua/bibita": "Water/soft drink bottle", "Bottiglia latte (rigida)": "Milk bottle (rigid)", "Vasetto yogurt": "Yogurt pot",
             "Tappi di bottiglia": "Bottle caps", "Barattolo conserve (latta)": "Food tin (can)", "Lattina bibita": "Drink can",
-            "Barattolo marmellata": "Jam jar", "Rete arance/patate": "Orange/potato net", "Sacchetto pane": "Bread bag", "Vaschetta alluminio": "Aluminium tray"
+            "Barattolo marmellata": "Jam jar", "Rete arance/patate": "Orange/potato net", "Sacchetto pane": "Bread bag", "Vaschetta alluminio": "Aluminium tray",
+            "Scatola dei biscotti": "Biscuit tin/box", "Scatola del tè": "Tea box", "Flacone detersivo": "Detergent bottle", "Contenitore gelato": "Ice cream tub",
+            "Vaschetta frutta": "Fruit/foam tray", "Bottiglia olio/aceto": "Glass bottle", "Tappi di sughero": "Corks"
         };
         const en = id => EN[id] || id;
         const domain = u => new URL(u).hostname.replace(/^www\./, '');
@@ -89,6 +91,7 @@
                 cell(pills(p.tools));
                 cell('●'.repeat(p.difficulty), 'num');
                 cell(esc(p.extra));
+                cell(p.classified === 'auto' ? 'auto' : 'by hand');
                 cell(`<a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(domain(p.url))}</a>${p.linkCheck === 'blocked' ? ' <span class="blocked">(check)</span>' : ''}`);
                 body.appendChild(tr);
             });
@@ -97,9 +100,9 @@
 
         function downloadCsv() {
             const q = v => '"' + String(v).replace(/"/g, '""') + '"';
-            const head = ['id', 'name', 'ages', 'packaging', 'tools', 'difficulty', 'other_things_needed', 'url', 'link_check'];
+            const head = ['id', 'name', 'ages', 'packaging', 'tools', 'difficulty', 'other_things_needed', 'url', 'link_check', 'classified'];
             const lines = [head.join(',')].concat(filtered().map(p => [p.id, p.name, p.ages.join('; '), p.materials.map(en).join('; '),
-                p.tools.map(en).join('; '), p.difficulty, p.extra, p.url, p.linkCheck].map(q).join(',')));
+                p.tools.map(en).join('; '), p.difficulty, p.extra, p.url, p.linkCheck, p.classified || 'manual'].map(q).join(',')));
             const blob = new Blob(['﻿' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
             const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'scart-projects.csv'; a.click();
             URL.revokeObjectURL(a.href);

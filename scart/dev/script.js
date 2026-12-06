@@ -64,7 +64,22 @@ const traduzioni = {
         instructions: "Instructions ↗",
         build: "LET'S BUILD IT",
         instructionsLang: "Instructions open on the original website (in English).",
+        showMore: "SHOW {n} MORE",
         detInstructions: "Open the instructions ↗",
+        difficulty: "Difficulty",
+        diffLegend: "The dots show the <b>difficulty</b>: <b>●○○</b> easy · <b>●●○</b> medium · <b>●●●</b> harder",
+        back: "← Change age, tools or packaging",
+        yourPackaging: "Your packaging:",
+        addPackaging: "+ Add packaging",
+        noneYet: "none yet",
+        searchPlaceholder: "Search by name…",
+        allAges: "All ages", allPackaging: "Any packaging", allDifficulties: "Any difficulty",
+        diff1: "●○○ easy", diff2: "●●○ medium", diff3: "●●● harder",
+        found: "{n} projects", foundOne: "1 project",
+        noResults: "No project matches these filters.",
+        ages: "Ages", packaging: "Packaging", tools: "Tools",
+        favAdd: "Add to my favourites", favRemove: "Remove from my favourites",
+        noFav: "No favourites yet. Tap the ♡ next to a project to save it here.",
         dateLocale: "en-GB"
     },
     it: {
@@ -129,7 +144,22 @@ const traduzioni = {
         instructions: "Istruzioni ↗",
         build: "COSTRUIAMOLO",
         instructionsLang: "Le istruzioni si aprono sul sito originale (in inglese).",
+        showMore: "MOSTRA ALTRI {n}",
         detInstructions: "Apri le istruzioni ↗",
+        difficulty: "Difficoltà",
+        diffLegend: "I pallini indicano la <b>difficoltà</b>: <b>●○○</b> facile · <b>●●○</b> media · <b>●●●</b> più difficile",
+        back: "← Cambia età, utensili o imballaggi",
+        yourPackaging: "I tuoi imballaggi:",
+        addPackaging: "+ Aggiungi imballaggi",
+        noneYet: "ancora nessuno",
+        searchPlaceholder: "Cerca per nome…",
+        allAges: "Tutte le età", allPackaging: "Qualsiasi imballaggio", allDifficulties: "Qualsiasi difficoltà",
+        diff1: "●○○ facile", diff2: "●●○ media", diff3: "●●● più difficile",
+        found: "{n} progetti", foundOne: "1 progetto",
+        noResults: "Nessun progetto corrisponde a questi filtri.",
+        ages: "Età", packaging: "Imballaggi", tools: "Utensili",
+        favAdd: "Aggiungi ai preferiti", favRemove: "Togli dai preferiti",
+        noFav: "Ancora nessun preferito. Tocca il ♡ accanto a un progetto per salvarlo qui.",
         dateLocale: "it-IT"
     },
     fr: {
@@ -194,7 +224,22 @@ const traduzioni = {
         instructions: "Instructions ↗",
         build: "ON LE CONSTRUIT",
         instructionsLang: "Les instructions s'ouvrent sur le site d'origine (en anglais).",
+        showMore: "VOIR {n} DE PLUS",
         detInstructions: "Ouvrir les instructions ↗",
+        difficulty: "Difficulté",
+        diffLegend: "Les points indiquent la <b>difficulté</b> : <b>●○○</b> facile · <b>●●○</b> moyen · <b>●●●</b> plus difficile",
+        back: "← Changer l'âge, les outils ou les emballages",
+        yourPackaging: "Tes emballages :",
+        addPackaging: "+ Ajouter des emballages",
+        noneYet: "aucun pour l'instant",
+        searchPlaceholder: "Chercher par nom…",
+        allAges: "Tous les âges", allPackaging: "Tout emballage", allDifficulties: "Toute difficulté",
+        diff1: "●○○ facile", diff2: "●●○ moyen", diff3: "●●● plus difficile",
+        found: "{n} projets", foundOne: "1 projet",
+        noResults: "Aucun projet ne correspond à ces filtres.",
+        ages: "Âges", packaging: "Emballages", tools: "Outils",
+        favAdd: "Ajouter à mes favoris", favRemove: "Retirer de mes favoris",
+        noFav: "Pas encore de favoris. Touche le ♡ à côté d'un projet pour l'enregistrer ici.",
         dateLocale: "fr-FR"
     }
 };
@@ -211,6 +256,9 @@ const nomi = {
     "Pinzatrice": ["Stapler", "Agrafeuse"],
     "Tempere": ["Paint", "Peinture"],
     "Martello e chiodo": ["Hammer & nail (adult)", "Marteau et clou (adulte)"],
+    "Elastici": ["Rubber bands", "Élastiques"],
+    "Colla a caldo": ["Hot glue gun (adult)", "Pistolet à colle (adulte)"],
+    "Taglierino": ["Craft knife (adult)", "Cutter (adulte)"],
     // progetti
     "Casetta per gli uccelli": ["Birdhouse", "Nichoir à oiseaux"],
     "Porta-matite": ["Pencil holder", "Pot à crayons"],
@@ -252,12 +300,14 @@ const nomi = {
     "Vaschetta alluminio": ["Aluminium tray", "Barquette en aluminium"],
     "Tappi di bottiglia": ["Bottle caps", "Bouchons"],
     "Scatola di cartone": ["Cardboard box", "Boîte en carton"],
+    "Tappi di sughero": ["Corks", "Bouchons en liège"],
     "Vasetto di sugo": ["Pasta sauce jar", "Pot de sauce tomate"],
     "Pacco di pasta": ["Pasta packet", "Paquet de pâtes"],
     "SCATOLA DI CEREALI - muesli croccante": ["CEREAL BOX - crunchy muesli", "BOÎTE DE CÉRÉALES - muesli croustillant"],
     "VASETTO DI MARMELLATA - Fragola Light": ["JAM JAR - Strawberry Light", "POT DE CONFITURE - Fraise Light"]
 };
-const nomiItaliani = { "Salvadaio Elefante": "Salvadanaio Elefante", "Martello e chiodo": "Martello e chiodo (adulto)" };
+const nomiItaliani = { "Salvadaio Elefante": "Salvadanaio Elefante", "Martello e chiodo": "Martello e chiodo (adulto)",
+    "Colla a caldo": "Colla a caldo (adulto)", "Taglierino": "Taglierino (adulto)" };
 
 const LINGUE = ["en", "it", "fr"];
 let lingua = "en";
@@ -285,6 +335,7 @@ function applicaTraduzioni() {
         el.textContent = k.startsWith('tool_') ? n(k.slice(5)) : t(k); // tool_<ID> → name of the tool
     });
     document.querySelectorAll('[data-i18n-html]').forEach(el => { el.innerHTML = t(el.dataset.i18nHtml); });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(el => { el.placeholder = t(el.dataset.i18nPlaceholder); });
     document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === lingua));
     if (html5QrCode && html5QrCode.isScanning) document.getElementById('scan-btn').innerText = t('cameraOn');
 }
@@ -340,6 +391,14 @@ document.addEventListener('DOMContentLoaded', () => {
     applicaTraduzioni();
     popolaDatabaseManuale();
     aggiornaListaCreazioniUI(); // Mostra subito i progetti iniziali
+
+    ['cerca-testo', 'cerca-eta', 'cerca-materiale', 'cerca-difficolta'].forEach(id =>
+        document.getElementById(id).addEventListener('input', cercaProgetti));
+
+    // Click (or tap) on the dark area around a modal closes it
+    document.querySelectorAll('.modal').forEach(m => m.addEventListener('click', e => {
+        if (e.target === m) chiudiModale(m.id);
+    }));
 });
 
 /* 2. DATABASE E STATO APP */
@@ -352,7 +411,7 @@ const databaseCategorie = {
     "📦 CARTONE E CARTA": ["Cartone del latte", "Cartone del succo", "Scatola dei cereali", "Scatola della pasta", "Confezione uova", "Scatola dei biscotti", "Scatola del tè", "Tubo patatine", "Anima rotolo carta", "Scatola di cartone"],
     "🥤 PLASTICA": ["Bottiglia acqua/bibita", "Vasetto yogurt", "Flacone detersivo", "Bottiglia latte (rigida)", "Vaschetta frutta", "Contenitore gelato", "Tappi di bottiglia"],
     "🥫 METALLO E VETRO": ["Barattolo conserve (latta)", "Lattina bibita", "Barattolo marmellata", "Bottiglia olio/aceto"],
-    "🥖 ALTRO": ["Sacchetto pane", "Rete arance/patate", "Vaschetta alluminio"]
+    "🥖 ALTRO": ["Sacchetto pane", "Rete arance/patate", "Vaschetta alluminio", "Tappi di sughero"]
 };
 
 let prodottiSelezionati = [];
@@ -405,18 +464,38 @@ function confermaAggiunta() {
 
 function aggiungiManualmente(nomeProdotto) {
     prodottiSelezionati.push(nomeProdotto);
-    aggiornaUIProdotti();
+    aggiornaUIProdotti();   // also highlights the product in the list (aggiornaEvidenziati)
     if (navigator.vibrate) navigator.vibrate(20);
-    const btn = event.target;
-    const txt = btn.innerText;
-    btn.innerText = "OK!";
-    setTimeout(() => btn.innerText = txt, 800);
+}
+
+// Product list: highlight what is already in your list (with how many), and count per category
+function aggiornaEvidenziati() {
+    const quanti = {};
+    prodottiSelezionati.forEach(p => quanti[p] = (quanti[p] || 0) + 1);
+    document.querySelectorAll('#database-manuale-ul .prod-row').forEach(r => {
+        const q = quanti[r.dataset.prod] || 0;
+        r.classList.toggle('added', q > 0);
+        r.querySelector('.prod-count').textContent = q ? (q > 1 ? `✓ ×${q}` : '✓') : '';
+    });
+    document.querySelectorAll('#database-manuale-ul .cat-count').forEach(c => {
+        const tot = databaseCategorie[c.dataset.cat].reduce((s, p) => s + (quanti[p] || 0), 0);
+        c.textContent = tot ? ` (${tot})` : '';
+    });
+}
+
+// "I'm ready" inside the product list
+function prontoDaLista() {
+    ritornoASetup = false;
+    chiudiModale('modal-manuale');
+    apriSetupCostruzione();
 }
 
 function aggiornaUIProdotti() {
     const count = prodottiSelezionati.length;
     document.getElementById('count-prodotti').innerText = count;
     document.getElementById('btn-ready-scan-page').style.display = count > 0 ? 'block' : 'none';
+    document.getElementById('btn-ready-manual').style.display = count > 0 ? 'block' : 'none';
+    aggiornaEvidenziati();
 
     const listaUl = document.getElementById('lista-prodotti-ul');
     listaUl.innerHTML = "";
@@ -432,7 +511,23 @@ function aggiornaUIProdotti() {
 /* 5. FLUSSO COSTRUZIONE PROGETTI */
 function apriSetupCostruzione() {
     chiudiModaleLista();
+    const elenco = [...new Set(prodottiSelezionati)].map(n).join(", ");
+    document.getElementById('setup-prodotti').textContent = elenco || t('noneYet');
     document.getElementById('modal-setup').style.display = 'block';
+}
+
+// "+ Add packaging" in the setup: open the product list, and come back to the setup when it is closed
+let ritornoASetup = false;
+function aggiungiDaSetup() {
+    chiudiModale('modal-setup');
+    ritornoASetup = true;
+    apriModaleManuale();
+}
+
+// "← Change age, tools or packaging" in the results: back to the setup, with the choices kept
+function tornaASetup() {
+    chiudiModale('modal-progetti');
+    apriSetupCostruzione();
 }
 
 /* 5b. MATCHING WITH THE PROJECT DATABASE (projects.js)
@@ -440,7 +535,7 @@ function apriSetupCostruzione() {
    and every packaging it needs is in the list (or an interchangeable one, see gruppiMateriali).
    "Almost there" = right age, exactly one tool or packaging missing. */
 const gruppiMateriali = [
-    ["Scatola dei cereali", "Scatola della pasta", "Scatola dei biscotti", "Scatola del tè"],   // thin card boxes
+    ["Scatola dei cereali", "Scatola della pasta", "Scatola del tè"],   // thin card boxes (biscuit projects use metal tins, so not here)
     ["Cartone del latte", "Cartone del succo"],                                              // drink cartons
     ["Bottiglia acqua/bibita", "Bottiglia latte (rigida)"],                                  // plastic bottles
     ["Vasetto yogurt", "Contenitore gelato", "Vaschetta frutta"]                             // plastic tubs
@@ -475,8 +570,10 @@ function valutaProgetti(eta, utensili, prodotti) {
         if (mancanti.length === 0) perfetti.push(voce);
         else if (mancanti.length === 1 && usati.length > 0) quasi.push(voce);
     });
-    // more of your packaging used first, then simpler projects first
-    const ordine = (a, b) => b.usati.length - a.usati.length || a.progetto.difficulty - b.progetto.difficulty || a.progetto.name.localeCompare(b.progetto.name);
+    // more of your packaging used first, then hand-classified projects, then simpler ones
+    const manuale = p => p.classified === 'auto' ? 1 : 0;
+    const ordine = (a, b) => b.usati.length - a.usati.length || manuale(a.progetto) - manuale(b.progetto) ||
+        a.progetto.difficulty - b.progetto.difficulty || a.progetto.name.localeCompare(b.progetto.name);
     return { perfetti: perfetti.sort(ordine), quasi: quasi.sort(ordine).slice(0, 6) };
 }
 
@@ -486,11 +583,10 @@ function schedaProgetto(voce) {
     const visti = new Set();
     const usati = voce.usati.filter(u => !visti.has(u.usato) && visti.add(u.usato))
         .map(u => u.usato === u.richiesto ? n(u.usato) : `${n(u.richiesto)} → ${n(u.usato)}`).join(", ");
-    const stelle = "●".repeat(p.difficulty) + "○".repeat(3 - p.difficulty);
     const div = document.createElement('div');
     div.className = 'suggestion';
     div.innerHTML = `
-        <div class="suggestion-head"><strong></strong><span class="suggestion-diff" title="1-3"></span></div>
+        <div class="suggestion-head"><strong></strong><span class="suggestion-side"><span class="suggestion-diff"></span></span></div>
         <p class="suggestion-line"><b>${t('uses')}:</b> <span class="s-uses"></span></p>
         ${p.extra ? `<p class="suggestion-line"><b>${t('alsoNeeds')}:</b> <span class="s-extra"></span></p>` : ''}
         ${voce.mancanti.length ? `<p class="suggestion-line suggestion-missing"><b>${t('missing')}:</b> <span class="s-miss"></span></p>` : ''}
@@ -499,12 +595,12 @@ function schedaProgetto(voce) {
             ${voce.mancanti.length ? '' : `<button class="choice-btn add"></button>`}
         </div>`;
     div.querySelector('strong').textContent = p.name;
-    div.querySelector('.suggestion-diff').textContent = stelle;
+    impostaTestaScheda(div, p);
     div.querySelector('.s-uses').textContent = usati;
     if (p.extra) div.querySelector('.s-extra').textContent = p.extra;
     if (voce.mancanti.length) div.querySelector('.s-miss').textContent = voce.mancanti.map(n).join(", ");
     const a = div.querySelector('.suggestion-link'); a.href = p.url; a.textContent = t('instructions');
-    const btn = div.querySelector('button');
+    const btn = div.querySelector('.choice-btn');
     if (btn) { btn.textContent = t('build'); btn.onclick = () => selezionaProgettoDb(p.id); }
     return div;
 }
@@ -518,11 +614,146 @@ function mostraProgettiSuggeriti() {
     const box = document.getElementById('suggested-projects');
     box.innerHTML = "";
     const titolo = (chiave) => { const h = document.createElement('h3'); h.className = 'suggest-title'; h.textContent = t(chiave); box.appendChild(h); };
-    if (perfetti.length) { titolo('matchTitle'); perfetti.forEach(v => box.appendChild(schedaProgetto(v))); }
+    if (perfetti.length) {
+        titolo('matchTitle');
+        // show the first ones, the rest behind a "show more" button (a common combination can match 100+ projects)
+        const PRIMI = 10;
+        perfetti.slice(0, PRIMI).forEach(v => box.appendChild(schedaProgetto(v)));
+        let resto = perfetti.slice(PRIMI);
+        if (resto.length) {
+            const altri = document.createElement('button');
+            altri.className = 'action-btn secondary show-more';
+            const aggiorna = () => { altri.textContent = t('showMore').replace('{n}', resto.length); };
+            aggiorna();
+            altri.onclick = () => {
+                resto.slice(0, PRIMI).forEach(v => box.insertBefore(schedaProgetto(v), altri));
+                resto = resto.slice(PRIMI);
+                if (resto.length) aggiorna(); else altri.remove();
+            };
+            box.appendChild(altri);
+        }
+    }
     else { const pz = document.createElement('p'); pz.textContent = t('noMatch'); box.appendChild(pz); }
     if (quasi.length) { titolo('nearTitle'); quasi.forEach(v => box.appendChild(schedaProgetto(v))); }
 
     document.getElementById('modal-progetti').style.display = 'block';
+}
+
+// Difficulty ("Difficulty ●●○") and the favourite heart, shared by every project card
+function impostaTestaScheda(div, p) {
+    const diff = div.querySelector('.suggestion-diff');
+    diff.innerHTML = `<small></small> <span></span>`;
+    diff.querySelector('small').textContent = t('difficulty');
+    diff.querySelector('span').textContent = "●".repeat(p.difficulty) + "○".repeat(3 - p.difficulty);
+    const cuore = document.createElement('button');
+    cuore.className = 'fav-btn';
+    cuore.dataset.fav = p.id;
+    cuore.onclick = (e) => { e.stopPropagation(); cambiaPreferito(p.id); };
+    div.querySelector('.suggestion-side').appendChild(cuore);
+    aggiornaCuore(cuore);
+}
+
+/* 5c. FAVOURITES (saved in this browser) */
+let preferiti = [];
+try { preferiti = JSON.parse(localStorage.getItem('scart-preferiti')) || []; } catch (e) { preferiti = []; }
+
+function aggiornaCuore(btn) {
+    const on = preferiti.includes(btn.dataset.fav);
+    btn.textContent = on ? '♥' : '♡';
+    btn.classList.toggle('on', on);
+    btn.title = t(on ? 'favRemove' : 'favAdd');
+    btn.setAttribute('aria-label', btn.title);
+    btn.setAttribute('aria-pressed', on);
+}
+
+function cambiaPreferito(id) {
+    preferiti = preferiti.includes(id) ? preferiti.filter(x => x !== id) : [...preferiti, id];
+    try { localStorage.setItem('scart-preferiti', JSON.stringify(preferiti)); } catch (e) {}
+    document.querySelectorAll('.fav-btn').forEach(b => { if (b.dataset.fav === id) aggiornaCuore(b); });
+    if (navigator.vibrate) navigator.vibrate(15);
+}
+
+function apriPreferiti() {
+    const box = document.getElementById('preferiti-lista');
+    box.innerHTML = "";
+    const lista = preferiti.map(id => databaseProgetti.find(p => p.id === id)).filter(Boolean);
+    if (!lista.length) { const pz = document.createElement('p'); pz.textContent = t('noFav'); box.appendChild(pz); }
+    else {
+        const leg = document.createElement('p'); leg.className = 'suggest-note'; leg.innerHTML = t('diffLegend'); box.appendChild(leg);
+        // most recently saved first; a removed one stays visible (heart empty) until the list is reopened, so it can be put back
+        lista.reverse().forEach(p => box.appendChild(schedaRicerca(p)));
+    }
+    document.getElementById('modal-preferiti').style.display = 'block';
+}
+
+/* 5d. SEARCH ALL PROJECTS (name + age, packaging and difficulty filters) */
+function schedaRicerca(p) {
+    const div = document.createElement('div');
+    div.className = 'suggestion';
+    div.innerHTML = `
+        <div class="suggestion-head"><strong></strong><span class="suggestion-side"><span class="suggestion-diff"></span></span></div>
+        <p class="suggestion-line"><b>${t('ages')}:</b> <span class="s-ages"></span></p>
+        <p class="suggestion-line"><b>${t('packaging')}:</b> <span class="s-pack"></span></p>
+        ${p.tools.length ? `<p class="suggestion-line"><b>${t('tools')}:</b> <span class="s-tools"></span></p>` : ''}
+        ${p.extra ? `<p class="suggestion-line"><b>${t('alsoNeeds')}:</b> <span class="s-extra"></span></p>` : ''}
+        <div class="suggestion-actions"><a class="suggestion-link" target="_blank" rel="noopener"></a></div>`;
+    div.querySelector('strong').textContent = p.name;
+    impostaTestaScheda(div, p);
+    div.querySelector('.s-ages').textContent = p.ages.join(", ");
+    div.querySelector('.s-pack').textContent = p.materials.map(n).join(", ");
+    if (p.tools.length) div.querySelector('.s-tools').textContent = p.tools.map(n).join(", ");
+    if (p.extra) div.querySelector('.s-extra').textContent = p.extra;
+    const a = div.querySelector('.suggestion-link'); a.href = p.url; a.textContent = t('instructions');
+    return div;
+}
+
+function riempiSelect(id, opzioni) {
+    const sel = document.getElementById(id), prima = sel.value;
+    sel.innerHTML = "";
+    opzioni.forEach(([v, testo]) => { const o = document.createElement('option'); o.value = v; o.textContent = testo; sel.appendChild(o); });
+    if (opzioni.some(([v]) => v === prima)) sel.value = prima;
+}
+
+function apriRicerca() {
+    riempiSelect('cerca-eta', [["", t('allAges')], ["3-5", t('age35')], ["6-8", t('age68')], ["9+", t('age9')]]);
+    // only the packaging types that appear in at least one project, alphabetical in the current language
+    const usati = new Set(databaseProgetti.flatMap(p => p.materials));
+    const tipi = [...usati].map(m => [m, n(m)]).sort((a, b) => a[1].localeCompare(b[1]));
+    riempiSelect('cerca-materiale', [["", t('allPackaging')], ...tipi]);
+    riempiSelect('cerca-difficolta', [["", t('allDifficulties')], ["1", t('diff1')], ["2", t('diff2')], ["3", t('diff3')]]);
+    document.getElementById('modal-ricerca').style.display = 'block';
+    cercaProgetti();
+}
+
+function cercaProgetti() {
+    const q = document.getElementById('cerca-testo').value.trim().toLowerCase();
+    const eta = document.getElementById('cerca-eta').value;
+    const mat = document.getElementById('cerca-materiale').value;
+    const diff = document.getElementById('cerca-difficolta').value;
+    const lista = databaseProgetti.filter(p =>
+        (!q || p.name.toLowerCase().includes(q)) && (!eta || p.ages.includes(eta)) &&
+        (!mat || p.materials.includes(mat)) && (!diff || String(p.difficulty) === diff)
+    ).sort((a, b) => a.name.localeCompare(b.name));
+
+    document.getElementById('cerca-conteggio').textContent = lista.length === 1 ? t('foundOne') : t('found').replace('{n}', lista.length);
+    const box = document.getElementById('cerca-risultati');
+    box.innerHTML = "";
+    if (!lista.length) { const pz = document.createElement('p'); pz.textContent = t('noResults'); box.appendChild(pz); return; }
+    const PRIMI = 20;
+    lista.slice(0, PRIMI).forEach(p => box.appendChild(schedaRicerca(p)));
+    let resto = lista.slice(PRIMI);
+    if (resto.length) {
+        const altri = document.createElement('button');
+        altri.className = 'action-btn secondary show-more';
+        const aggiorna = () => { altri.textContent = t('showMore').replace('{n}', resto.length); };
+        aggiorna();
+        altri.onclick = () => {
+            resto.slice(0, PRIMI).forEach(p => box.insertBefore(schedaRicerca(p), altri));
+            resto = resto.slice(PRIMI);
+            if (resto.length) aggiorna(); else altri.remove();
+        };
+        box.appendChild(altri);
+    }
 }
 
 function selezionaProgettoDb(id) {
@@ -580,7 +811,7 @@ function apriDettaglioModale(index) {
     link.style.display = prog ? 'block' : 'none';
     if (prog) { link.href = prog.url; link.textContent = t('detInstructions'); }
 
-    const utensiliList = ["Colla", "Forbici", "Scotch", "Pennarelli", "Filo", "Pinzatrice", "Tempere", "Martello e chiodo"];
+    const utensiliList = ["Colla", "Forbici", "Scotch", "Pennarelli", "Filo", "Pinzatrice", "Tempere", "Martello e chiodo", "Elastici", "Colla a caldo", "Taglierino"];
     const utCont = document.getElementById('det-utensili');
     utCont.innerHTML = "";
     utensiliList.forEach(u => {
@@ -615,12 +846,12 @@ function popolaDatabaseManuale() {
         li.style.marginBottom = "10px";
         li.innerHTML = `
             <div class="accordion-header" onclick="this.parentElement.classList.toggle('open')" style="background:#eee; padding:10px; border-radius:10px; display:flex; justify-content:space-between; cursor:pointer;">
-                <strong>${n(cat)}</strong> <span>▼</span>
+                <strong>${n(cat)}<span class="cat-count" data-cat="${cat}"></span></strong> <span>▼</span>
             </div>
             <div class="accordion-content" style="display:none; padding:10px; background:#f9f9f9;">
                 ${databaseCategorie[cat].map(prod => `
-                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; border-bottom:1px solid #ddd; padding-bottom:5px;">
-                        <span style="font-size:0.9rem;">${n(prod)}</span>
+                    <div class="prod-row" data-prod="${prod}">
+                        <span style="font-size:0.9rem;">${n(prod)} <b class="prod-count"></b></span>
                         <button class="btn-add-small" onclick="aggiungiManualmente('${prod.replace(/'/g, "\\'")}')">${t('add')}</button>
                     </div>
                 `).join('')}
@@ -628,15 +859,20 @@ function popolaDatabaseManuale() {
         `;
         container.appendChild(li);
     });
+    aggiornaEvidenziati();
 }
 
 function toggleAccordion(element) {
     element.parentElement.classList.toggle('open');
 }
 
-function chiudiModale(id) { document.getElementById(id).style.display = 'none'; }
+function chiudiModale(id) {
+    document.getElementById(id).style.display = 'none';
+    // product list opened from the setup ("+ Add packaging"): go back to the setup
+    if (id === 'modal-manuale' && ritornoASetup) { ritornoASetup = false; apriSetupCostruzione(); }
+}
 function apriModaleManuale() { document.getElementById('modal-manuale').style.display = 'block'; }
-function chiudiModaleManuale() { document.getElementById('modal-manuale').style.display = 'none'; }
+function chiudiModaleManuale() { chiudiModale('modal-manuale'); }
 function apriModaleLista() { document.getElementById('modal-lista').style.display = 'block'; }
 function chiudiModaleLista() { document.getElementById('modal-lista').style.display = 'none'; }
 function annullaScansione() { document.getElementById('scan-result').style.display = 'none'; }

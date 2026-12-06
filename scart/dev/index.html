@@ -80,6 +80,8 @@
                     <h2 data-i18n="productDb">PRODUCT DATABASE</h2>
                     <p style="font-size: 0.8rem; margin-bottom: 15px;" data-i18n="selectProduct">Select a product to add it:</p>
                     <ul id="database-manuale-ul"></ul>
+                    <!-- same action as the button behind the modal, so you don't have to close the list first -->
+                    <button id="btn-ready-manual" class="action-btn ready-main ready-sticky" style="display:none;" onclick="prontoDaLista()" data-i18n="ready">✨ I'M READY TO BUILD!</button>
                 </div>
             </div>
 
@@ -96,6 +98,10 @@
                         </select>
                     </div>
                     <div class="setup-section">
+                        <p><strong data-i18n="yourPackaging">Your packaging:</strong> <span id="setup-prodotti"></span></p>
+                        <button class="link-btn" onclick="aggiungiDaSetup()" data-i18n="addPackaging">+ Add packaging</button>
+                    </div>
+                    <div class="setup-section">
                         <p><strong data-i18n="atHome">What do you have at home?</strong></p>
                         <!-- values stay in Italian: they are internal IDs, the label text is translated -->
                         <div class="checklist" id="checklist-setup">
@@ -107,6 +113,9 @@
                             <label><input type="checkbox" value="Pinzatrice"> <span data-i18n="tool_Pinzatrice">Stapler</span></label>
                             <label><input type="checkbox" value="Tempere"> <span data-i18n="tool_Tempere">Paint</span></label>
                             <label><input type="checkbox" value="Martello e chiodo"> <span data-i18n="tool_Martello e chiodo">Hammer &amp; nail (adult)</span></label>
+                            <label><input type="checkbox" value="Elastici"> <span data-i18n="tool_Elastici">Rubber bands</span></label>
+                            <label><input type="checkbox" value="Colla a caldo"> <span data-i18n="tool_Colla a caldo">Hot glue gun (adult)</span></label>
+                            <label><input type="checkbox" value="Taglierino"> <span data-i18n="tool_Taglierino">Craft knife (adult)</span></label>
                         </div>
                     </div>
                     <button class="action-btn" onclick="mostraProgettiSuggeriti()" data-i18n="seeProjects">SEE AVAILABLE PROJECTS</button>
@@ -116,9 +125,11 @@
             <div id="modal-progetti" class="modal">
                 <div class="modal-content">
                     <span class="close-modal" onclick="chiudiModale('modal-progetti')">&times;</span>
+                    <button class="link-btn back-btn" onclick="tornaASetup()" data-i18n="back">← Change age, tools or packaging</button>
                     <h2 data-i18n="whatBuild">WHAT SHALL WE BUILD?</h2>
                     <!-- Filled by mostraProgettiSuggeriti() with the projects from projects.js that match the inputs -->
                     <p class="suggest-note" data-i18n="instructionsLang">Instructions open on the original website (in English).</p>
+                    <p class="suggest-note diff-legend" data-i18n-html="diffLegend"></p>
                     <div class="project-options" id="suggested-projects"></div>
                 </div>
             </div>
@@ -144,8 +155,8 @@
                     <div class="accordion-content">
                         <ul class="simple-list">
                             <li onclick="apriInfoAltri('others1')" data-i18n="others1">New creations this month</li>
-                            <li onclick="apriInfoAltri('others2')" data-i18n="others2">My favourite creations</li>
-                            <li onclick="apriInfoAltri('others3')" data-i18n="others3">Search all creations</li>
+                            <li onclick="apriPreferiti()" data-i18n="others2">My favourite creations</li>
+                            <li onclick="apriRicerca()" data-i18n="others3">Search all creations</li>
                         </ul>
                     </div>
                 </div>
@@ -175,6 +186,31 @@
                         <div class="checklist" id="det-utensili"></div>
                     </div>
                     <button class="action-btn" onclick="salvaModificheDettaglio()" data-i18n="saveChanges">SAVE CHANGES</button>
+                </div>
+            </div>
+
+            <!-- Search in the project database (projects.js) -->
+            <div id="modal-ricerca" class="modal">
+                <div class="modal-content">
+                    <span class="close-modal" onclick="chiudiModale('modal-ricerca')">&times;</span>
+                    <h2 data-i18n="others3">Search all creations</h2>
+                    <div class="search-filters">
+                        <input id="cerca-testo" type="search" class="styled-select" data-i18n-placeholder="searchPlaceholder" placeholder="Search by name…">
+                        <select id="cerca-eta" class="styled-select"></select>
+                        <select id="cerca-materiale" class="styled-select"></select>
+                        <select id="cerca-difficolta" class="styled-select"></select>
+                    </div>
+                    <p class="suggest-note"><span id="cerca-conteggio"></span> · <span data-i18n-html="diffLegend"></span></p>
+                    <div class="project-options" id="cerca-risultati"></div>
+                </div>
+            </div>
+
+            <!-- Projects saved with the heart (stored in this browser) -->
+            <div id="modal-preferiti" class="modal">
+                <div class="modal-content">
+                    <span class="close-modal" onclick="chiudiModale('modal-preferiti')">&times;</span>
+                    <h2 data-i18n="others2">My favourite creations</h2>
+                    <div class="project-options" id="preferiti-lista"></div>
                 </div>
             </div>
 

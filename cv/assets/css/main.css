@@ -3801,3 +3801,7 @@ input, select, textarea {
 	.lettering-strip img:hover {
 		transform: scale(1.03);
 	}
+
+/* Header headline: areas of focus under the job title */
+#header h1 .headline-focus { display: block; font-size: 0.8em; line-height: 1.6; margin: 0.4em 0; }
+#header h1 .headline-place { display: block; }

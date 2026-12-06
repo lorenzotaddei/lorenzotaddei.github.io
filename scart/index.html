@@ -15,7 +15,7 @@
 					<a href="../cv/index.html" class="image avatar">
 						<img src="../cv/images/new_portrait.png" alt="Lorenzo Taddei portrait" />
 					</a>
-					<h1><strong>Lorenzo Taddei</strong>, <br>CRM Analyst | Sustainability <br> Brussels, Belgium</h1>
+					<h1><strong>Lorenzo Taddei</strong>, Data Analyst<span class="headline-focus">Customer&nbsp;Analytics · BI · Circular&nbsp;Economy</span><span class="headline-place">Brussels, Belgium</span></h1>
 				</div>
 			</header>
 
@@ -50,12 +50,21 @@
 						</ul>
 
 						<p style="margin-bottom: 0.8em;">
-							Based on these elements, the app suggests simple, creative, and easy-to-follow play activities.<br>
-							The latest version of the app is live:
+							Based on these elements, the app suggests simple, creative, and easy-to-follow play activities.
 						</p>
 
+						<p style="margin-bottom: 0.8em;">
+							<strong>Try it now:</strong> the live version, still being worked on but already working, suggests activities taken from over 2,000 tutorials published online by other websites, matched to the packaging, age and tools you enter.
+						</p>
 						<p>
-							<a href="app/" onclick="if(location.protocol==='file:'){location.href=this.href+'index.html';return false}" target="_blank" style="font-size: 1.4em;" class="button">Open  scART prototype</a>
+							<a href="dev/" onclick="if(location.protocol==='file:'){location.href=this.href+'index.html';return false}" target="_blank" class="button primary">Open the live version</a>
+						</p>
+
+						<p style="margin-bottom: 0.8em;">
+							<strong>The bigger idea:</strong> ideally the app works together with a food brand, whose products come with play ideas designed for their own packaging. Scan the box and the app tells you how to turn it into a game. The first concept prototype shows how that would look.
+						</p>
+						<p>
+							<a href="app/" onclick="if(location.protocol==='file:'){location.href=this.href+'index.html';return false}" target="_blank" class="button">Open the concept prototype</a>
 						</p>
 					</section>
 
@@ -67,10 +76,35 @@
 
 						<p style="margin-bottom: 0.8em;">
 							A short presentation outlining the project context, the concept and its future potential.</p>
-							<a href="./pitch/scART.pdf" target="_blank">Open pitch presentation PDF</a> <br>
-							<a href="./pitch/scART.pptx" target="_blank">Open pitch presentation PPT</a>
+							<a href="./pitch/scART_pitch.pdf" target="_blank" class="button small">Open the pitch (PDF)</a>
+							<span style="font-size: 0.9em; margin-left: 0.8em;">Also in <a href="./pitch/scART.pdf" target="_blank">Italian</a></span>
 
 						</p>
+					</section>
+
+				<!-- Feedback & collaboration: builds an email to me (no server needed on GitHub Pages) -->
+					<section id="feedback" style="margin-bottom: 3em;">
+						<header class="major" style="margin-top: -1em;margin-bottom: -1em;">
+							<h2>Feedback &amp; collaboration</h2>
+						</header>
+						<p style="margin-bottom: 0.8em;">Tried the app, have an idea, or want to work on scART together? Leave me a message.</p>
+						<form id="feedback-form">
+							<div class="row gtr-uniform gtr-50">
+								<div class="col-6 col-12-xsmall"><input type="text" id="fb-name" placeholder="Name" /></div>
+								<div class="col-6 col-12-xsmall">
+									<select id="fb-type">
+										<option value="Feedback on the app">Feedback on the app</option>
+										<option value="Collaboration">I'd like to collaborate</option>
+										<option value="Other">Something else</option>
+									</select>
+								</div>
+								<div class="col-12"><textarea id="fb-message" placeholder="Your message" rows="4" required></textarea></div>
+							</div>
+							<ul class="actions" style="margin-top: 1em; margin-bottom: 0.5em;">
+								<li><input type="submit" value="Send" class="primary" /></li>
+							</ul>
+							<p style="font-size: 0.8em;">Sending opens your email app with the message ready to go to lorenzo.taddei@outlook.it.</p>
+						</form>
 					</section>
 
 				<!-- Back -->
@@ -99,6 +133,17 @@
 			<script src="../cv/assets/js/breakpoints.min.js"></script>
 			<script src="../cv/assets/js/util.js"></script>
 			<script src="../cv/assets/js/main.js"></script>
+			<script>
+				document.getElementById('feedback-form').addEventListener('submit', function (e) {
+					e.preventDefault();
+					var name = document.getElementById('fb-name').value.trim();
+					var type = document.getElementById('fb-type').value;
+					var msg = document.getElementById('fb-message').value.trim();
+					if (!msg) return;
+					var body = msg + (name ? '\n\n' + name : '');
+					location.href = 'mailto:lorenzo.taddei@outlook.it?subject=' + encodeURIComponent('scART: ' + type) + '&body=' + encodeURIComponent(body);
+				});
+			</script>
 
 	</body>
 </html>

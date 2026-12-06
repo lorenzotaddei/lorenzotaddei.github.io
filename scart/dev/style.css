@@ -652,3 +652,90 @@ hr {
 .suggestion-actions .choice-btn {
     flex: 0 0 auto;
 }
+
+.show-more {
+    margin-top: 4px;
+    font-size: 0.85rem;
+    padding: 12px;
+}
+
+
+/* === BACK / ADD LINKS, HEART, SEARCH (dev) === */
+.link-btn {
+    background: none;
+    border: none;
+    padding: 4px 0;
+    color: var(--primary);
+    font: inherit;
+    font-weight: 700;
+    font-size: 0.85rem;
+    cursor: pointer;
+    text-align: left;
+}
+
+.back-btn { display: block; margin: -6px 0 6px 0; padding-right: 30px; }
+
+.suggestion-side {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 0 0 auto;
+}
+
+.suggestion-diff small {
+    letter-spacing: 0;
+    font-size: 0.7rem;
+    color: var(--nav-inactive);
+    text-transform: lowercase;
+}
+
+.fav-btn {
+    background: none;
+    border: none;
+    font-size: 1.4rem;
+    line-height: 1;
+    color: var(--primary);
+    cursor: pointer;
+    padding: 0 2px;
+}
+.fav-btn.on { color: #e74c3c; }
+
+.diff-legend b { color: var(--primary); font-weight: 700; }
+.diff-legend b:first-child { color: inherit; }
+
+.search-filters {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin: 10px 0;
+}
+.search-filters input { grid-column: 1 / -1; }
+.search-filters .styled-select { margin: 0; width: 100%; font-size: 0.85rem; }
+
+/* === PRODUCT LIST: added products highlighted, "I'm ready" inside the list (dev) === */
+.prod-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+    padding: 6px 8px;
+    border-bottom: 1px solid #ddd;
+    border-radius: 10px;
+    color: var(--text-dark);
+    transition: background 0.2s;
+}
+.prod-row.added { background: var(--accent); border-bottom-color: transparent; }
+.prod-row.added .btn-add-small { background: var(--primary); color: white; }
+.prod-count { color: var(--primary); white-space: nowrap; }
+.prod-row.added .prod-count { color: var(--text-dark); }
+.cat-count { color: var(--primary); }
+
+.ready-sticky {
+    position: sticky;
+    bottom: -25px;           /* sits on the modal's bottom padding */
+    margin-top: 15px;
+    box-shadow: 0 -6px 14px rgba(253, 245, 230, 0.95);
+}
+#modal-manuale .ready-sticky { width: 100%; }
+#database-manuale-ul { list-style: none; padding-left: 0; }

@@ -1,0 +1,5 @@
+# CV: only the public version is published on the website.
+# The tailored versions (cv/images/cv/versions/) and the working deck (cv.pptx) stay on this computer.
+cv/images/cv/*
+!cv/images/cv/Lorenzo Taddei CV.pdf
+!cv/images/cv/cv-preview.jpg
